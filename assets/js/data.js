@@ -558,7 +558,8 @@ window.SITE = {
     {
       group: "Personal archive",
       items: [
-        { href: "interview_report.html", title: "Interview record, 2020–2026", desc: "A private log of every interview taken. Direct link only.", unlisted: true }
+        { href: "interview_report.html", title: "Interview record, 2020–2026", desc: "A private log of every interview taken. Direct link only.", unlisted: true },
+        { href: "fitness.html", title: "The Build — fitness plan", desc: "Strava review and 20-week run, gym, food and recovery plan. Direct link only.", unlisted: true }
       ]
     },
     {

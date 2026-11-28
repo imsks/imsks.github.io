@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Build — Sachin's 20-week Run, Gym &amp; Food Plan</title>
+<meta name="description" content="Strava-based fitness review and a 20-week plan: running, gym, nutrition, recovery and forecasts.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14110F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: only light;
+  --signal:#E3B505; --signal-deep:#C09A00; --signal-soft:#FAEFC2; --signal-ink:#4A3F10;
+  --ink:#14110F; --ink-2:#241F1A; --ink-3:#3A332C; --stone:#6E665E;
+  --paper:#FAF8F5; --paper-2:#F2EEE7; --line:#DAD3C7; --card:#FFFFFF;
+  --good:#1A6B40; --good-soft:#E3F1E8; --bad:#B4380B; --bad-soft:#FBE7DE;
+  /* chart categorical — validated (light, #FFF surface): CVD ΔE ≥ 8.9 */
+  --c1:#3B6BC4; --c2:#C2410C; --c3:#B08800;
+  --display:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body:"Source Serif 4", Georgia, serif;
+  --mono:ui-monospace, SFMono-Regular, Menlo, monospace;
+  --max:1140px; --ease:cubic-bezier(.2,.7,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:70px; -webkit-text-size-adjust:100%}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.6; overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--display); letter-spacing:-.03em; line-height:1.08; margin:0}
+p{margin:0 0 14px} p:last-child{margin-bottom:0}
+a{color:inherit}
+ul,ol{margin:0 0 12px; padding-left:20px} li{margin:3px 0}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 22px}
+.eyebrow{font-family:var(--display); font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--signal-deep); margin:0 0 10px}
+.muted{color:var(--stone)} .small{font-size:14.5px} .mono{font-family:var(--mono); font-size:.86em}
+b,strong{font-weight:600}
+
+/* top bar + tabs */
+.top{background:var(--ink); color:var(--paper)}
+.top .wrap{display:flex; align-items:center; gap:14px; height:46px; font-family:var(--display); font-size:13px; font-weight:600}
+.top a{text-decoration:none; opacity:.8} .top a:hover{opacity:1}
+.top .sp{margin-left:auto; opacity:.6; font-weight:500}
+.tabs{position:sticky; top:0; z-index:50; background:var(--paper); border-bottom:2px solid var(--ink)}
+.tabs .wrap{display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; padding-top:8px; padding-bottom:8px}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs a{flex:none; font-family:var(--display); font-size:13px; font-weight:700; text-decoration:none; padding:7px 12px; border-radius:999px; border:1.5px solid transparent; white-space:nowrap}
+.tabs a:hover{border-color:var(--ink)}
+.tabs a.on{background:var(--ink); color:var(--paper)}
+
+/* hero */
+.hero{background:var(--signal); border-bottom:2px solid var(--ink); padding:54px 0 0}
+.hero h1{font-size:clamp(38px,7vw,78px); font-weight:800; letter-spacing:-.045em; max-width:15ch; margin-bottom:18px}
+.hero .sub{max-width:62ch; color:var(--signal-ink); font-size:clamp(16px,1.7vw,19px); margin-bottom:30px}
+.hero .sub b{color:var(--ink)}
+.goalbar{display:grid; grid-template-columns:repeat(4,1fr); border-top:2px solid var(--ink)}
+.goalbar > div{padding:18px 16px 22px 0; border-right:1.5px solid rgba(20,17,15,.18)}
+.goalbar > div:last-child{border-right:0}
+.goalbar .lab{font-family:var(--display); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--signal-ink)}
+.goalbar .now{font-family:var(--display); font-weight:800; font-size:clamp(22px,3vw,32px); letter-spacing:-.04em; line-height:1.1; margin-top:6px}
+.goalbar .now span{color:var(--signal-ink); font-weight:600}
+.goalbar .when{font-family:var(--display); font-size:12.5px; font-weight:600; color:var(--signal-ink); margin-top:4px}
+
+/* sections */
+section{padding:64px 0; border-bottom:1.5px solid var(--line)}
+.sec-h{display:grid; grid-template-columns:1fr; gap:10px; margin-bottom:30px; max-width:780px}
+.sec-h h2{font-size:clamp(30px,4.4vw,46px); font-weight:800}
+.sec-h p{color:var(--stone); font-size:18px}
+h3{font-size:22px; font-weight:800; margin:0 0 10px}
+h4{font-size:16px; font-weight:700; margin:0 0 6px; letter-spacing:-.01em}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:20px 20px 22px}
+.card.dark{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.card.dark .muted{color:#B9B0A5}
+.card.soft{background:var(--signal-soft); border-color:#EADBA0}
+.mt{margin-top:22px} .mt2{margin-top:40px}
+
+/* stat tiles */
+.stat .l{font-family:var(--display); font-size:13px; font-weight:600; color:var(--stone)}
+.stat .v{font-family:var(--display); font-size:34px; font-weight:800; letter-spacing:-.04em; line-height:1.05; margin-top:6px}
+.stat .d{font-family:var(--display); font-size:13px; font-weight:600; margin-top:6px}
+.up{color:var(--good)} .down{color:var(--bad)}
+
+/* verdict */
+.verdict{font-size:clamp(18px,2vw,21px); line-height:1.55}
+.verdict p{margin-bottom:16px}
+.verdict b{background:linear-gradient(transparent 62%, var(--signal-soft) 62%)}
+
+/* good / bad */
+.gb h3{display:flex; align-items:center; gap:10px}
+.pill{display:inline-flex; align-items:center; gap:6px; font-family:var(--display); font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:4px 10px; border-radius:999px}
+.pill.good{background:var(--good-soft); color:var(--good)}
+.pill.bad{background:var(--bad-soft); color:var(--bad)}
+.pill.info{background:var(--paper-2); color:var(--ink-3)}
+.gb ul{list-style:none; padding:0; margin:0}
+.gb li{padding:14px 0; border-top:1px solid var(--line)}
+.gb li:first-child{border-top:0; padding-top:4px}
+.gb li b{font-family:var(--display); letter-spacing:-.01em; display:block; margin-bottom:2px}
+.gb li .ev{font-size:15px; color:var(--stone)}
+.gb li .fix{font-size:15px; margin-top:6px}
+.gb li .fix::before{content:"Fix → "; font-family:var(--display); font-weight:700; font-size:12.5px; color:var(--ink)}
+
+/* charts */
+.chart{background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:18px 18px 14px}
+.chart .ct{font-family:var(--display); font-weight:700; font-size:16px; letter-spacing:-.01em}
+.chart .cs{font-size:14px; color:var(--stone); margin:2px 0 12px}
+.chart .cv{position:relative; height:280px}
+.chart .cv.tall{height:330px}
+.chart .cf{font-size:13.5px; color:var(--stone); margin-top:10px}
+details{margin-top:10px}
+details summary{cursor:pointer; font-family:var(--display); font-weight:600; font-size:13px; color:var(--ink-3)}
+
+/* heatmap */
+.heat{display:grid; grid-auto-flow:column; grid-template-rows:repeat(7,13px); gap:3px; overflow-x:auto; padding:4px 0 8px}
+.heat i{width:13px; height:13px; border-radius:3px; background:#EFEBE4; display:block}
+.heat i[data-l="1"]{background:#C9D8F3} .heat i[data-l="2"]{background:#8FB0E6} .heat i[data-l="3"]{background:#3B6BC4} .heat i[data-l="4"]{background:#1F3F80}
+.heat i.fut{background:transparent; border:1px dashed var(--line)}
+.legend-row{display:flex; flex-wrap:wrap; gap:14px; align-items:center; font-family:var(--display); font-size:12.5px; color:var(--stone)}
+.legend-row .sw{display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-2px; margin-right:5px}
+.heat-months{display:flex; font-family:var(--display); font-size:11px; color:var(--stone); gap:0; margin-bottom:4px; white-space:nowrap; overflow:hidden}
+
+/* tables */
+.tw{overflow-x:auto; border:1.5px solid var(--line); border-radius:14px; background:var(--card)}
+table{border-collapse:collapse; width:100%; font-size:15px}
+th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-family:var(--display); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--stone); background:var(--paper-2); font-weight:700; white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+tr.hl td{background:var(--signal-soft)}
+tr.key td{font-weight:600}
+.tag{display:inline-block; font-family:var(--display); font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:2px 8px; border-radius:6px; background:var(--paper-2); color:var(--ink-3); white-space:nowrap}
+.tag.base{background:#E4ECF9; color:#24467F} .tag.build{background:#FBE7DE; color:#8A2E08} .tag.sharp{background:#F6EDC9; color:#6B5300} .tag.cut{background:#EFEBE4; color:#5C554E} .tag.tt{background:var(--ink); color:var(--signal)}
+
+/* week grid */
+.week{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:10px}
+.day{background:var(--card); border:1.5px solid var(--line); border-radius:12px; padding:14px 12px 16px; display:flex; flex-direction:column; gap:6px}
+.day .dn{font-family:var(--display); font-weight:800; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--stone)}
+.day .dt{font-family:var(--display); font-weight:800; font-size:17px; letter-spacing:-.02em; line-height:1.15}
+.day .dd{font-size:14px; color:var(--ink-3); line-height:1.45}
+.day .dk{margin-top:auto; font-family:var(--display); font-size:12.5px; font-weight:700; color:var(--stone)}
+.day.run{border-top:5px solid var(--c1)} .day.gym{border-top:5px solid var(--c2)} .day.rest{border-top:5px solid var(--line)}
+
+/* zones */
+.zones{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px}
+.zone{border-radius:12px; padding:14px; background:var(--card); border:1.5px solid var(--line)}
+.zone .zp{font-family:var(--display); font-size:24px; font-weight:800; letter-spacing:-.03em; margin:4px 0}
+.zone .zn{font-family:var(--display); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--stone)}
+.zone .zf{font-size:14px; color:var(--ink-3)}
+
+/* exercise cards */
+.dayhead{display:flex; flex-wrap:wrap; align-items:baseline; gap:12px; margin:44px 0 16px}
+.dayhead h3{font-size:28px; margin:0}
+.ex{display:grid; align-items:start; grid-template-columns:240px 1fr; gap:22px; background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px}
+.ex > *{min-width:0}
+.ex .fig{background:var(--paper-2); border-radius:12px; position:relative; overflow:hidden; width:100%}
+.ex .fig svg{width:100%; height:auto; display:block; aspect-ratio:11/10}
+.ex .fig .fl{display:block; padding:0 10px 9px; font-family:var(--display); font-size:11px; font-weight:700; color:var(--stone); letter-spacing:.06em; text-transform:uppercase}
+.ex .figs{display:grid; gap:8px}
+.ex .figs.two{grid-template-columns:1fr 1fr}
+.ex .num{font-family:var(--display); font-weight:800; font-size:13px; color:var(--signal-deep); letter-spacing:.08em}
+.ex h4{font-size:22px; font-weight:800; letter-spacing:-.025em; margin:2px 0 8px}
+.ex .rx{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px}
+.ex .rx span{font-family:var(--display); font-size:13px; font-weight:700; background:var(--ink); color:var(--paper); padding:4px 10px; border-radius:8px}
+.ex .rx span.l{background:var(--paper-2); color:var(--ink-3)}
+.ex .cols{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.ex .cols h5{font-family:var(--display); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--stone); margin:0 0 4px}
+.ex .cols ul, .ex .cols ol{font-size:15px; margin:0; padding-left:18px}
+.ex .why{font-size:15px; color:var(--ink-3); margin-bottom:12px}
+.ex .links{font-family:var(--display); font-size:13px; font-weight:600; margin-top:10px; color:var(--stone)}
+.ex .links a{color:var(--ink)}
+
+/* nutrition */
+.macro{display:flex; height:30px; border-radius:8px; overflow:hidden; gap:2px; background:var(--card)}
+.macro div{display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--display); font-size:12.5px; font-weight:700; white-space:nowrap}
+.recipe{background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:20px}
+.recipe .rh{display:flex; justify-content:space-between; gap:10px; align-items:flex-start; margin-bottom:8px}
+.recipe h4{font-size:20px; font-weight:800; letter-spacing:-.02em}
+.recipe .meta{font-family:var(--display); font-size:12.5px; font-weight:600; color:var(--stone)}
+.recipe .mac{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:12px 0 14px}
+.recipe .mac div{background:var(--paper-2); border-radius:8px; padding:6px 8px; text-align:center}
+.recipe .mac b{display:block; font-family:var(--display); font-size:17px; font-weight:800}
+.recipe .mac span{font-family:var(--display); font-size:11px; color:var(--stone); font-weight:600}
+.recipe h5{font-family:var(--display); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--stone); margin:10px 0 4px}
+.recipe ul,.recipe ol{font-size:15px}
+
+.callout{border-left:5px solid var(--signal); background:var(--card); padding:16px 18px; border-radius:0 12px 12px 0}
+.callout.bad{border-left-color:var(--bad)}
+.callout h4{margin-bottom:6px}
+.check li{list-style:none; position:relative; padding-left:26px}
+.check li::before{content:""; position:absolute; left:0; top:5px; width:15px; height:15px; border:1.5px solid var(--ink); border-radius:4px}
+.check{padding-left:0}
+
+footer{padding:40px 0 70px; font-size:14.5px; color:var(--stone)}
+footer h4{color:var(--ink); margin-bottom:8px}
+
+@media (max-width:980px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .week{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zones{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .goalbar{grid-template-columns:repeat(2,1fr)}
+  .goalbar > div:nth-child(2){border-right:0}
+  .goalbar > div:nth-child(-n+2){border-bottom:1.5px solid rgba(20,17,15,.18)}
+  .goalbar > div{padding-left:0}
+}
+@media (max-width:760px){
+  .g2,.g3{grid-template-columns:1fr}
+  .ex{grid-template-columns:1fr}
+  .ex .fig{max-width:340px}
+  .ex .cols{grid-template-columns:1fr}
+  section{padding:48px 0}
+  .chart .cv{height:250px}
+}
+@media (max-width:480px){
+  .top .sp{display:none}
+  .g4{grid-template-columns:1fr 1fr}
+  .week{grid-template-columns:1fr}
+  .stat .v{font-size:28px}
+}
+@media print{
+  .tabs,.top{display:none} section{break-inside:avoid-page} .ex,.recipe,.card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <a href="./">← imsks.github.io</a>
+  <span class="sp">Strava data pulled 28 Nov 2026 · Plan starts Mon 30 Nov 2026</span>
+</div></div>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap">
+  <a href="#verdict">Verdict</a><a href="#status">Your data</a><a href="#goodbad">Good &amp; bad</a><a href="#goals">Goals</a><a href="#forecast">Forecast</a><a href="#week">The week</a><a href="#run">Running</a><a href="#gym">Gym</a><a href="#food">Food</a><a href="#recipes">Recipes</a><a href="#recovery">Recovery</a><a href="#track">Tracking</a>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--signal-ink)">Sachin Shukla · 28 · 5'3" · 56 kg · The Build, Nov 2026 – Apr 2027</p>
+    <h1>Twenty weeks. Four numbers. One rule: show up.</h1>
+    <p class="sub">A full review of every run you have logged on Strava, and the plan that takes you from here to your four goals: <b>running, gym, food, recovery and tracking</b>, with dated checkpoints and a forecast you can measure yourself against.</p>
+    <div class="goalbar">
+      <div><div class="lab">Body weight</div><div class="now">56 <span>→</span> 60 kg</div><div class="when">Expected: ~Sat 20 Mar 2027</div></div>
+      <div><div class="lab">5K</div><div class="now">31:30 <span>→</span> &lt;30:00</div><div class="when">Time trial: Sat 27 Feb 2027</div></div>
+      <div><div class="lab">10K</div><div class="now">1:17:15 <span>→</span> &lt;60:00</div><div class="when">Time trial: Sat 17 Apr 2027</div></div>
+      <div><div class="lab">Consistency</div><div class="now">1.2 <span>→</span> 3 runs/wk</div><div class="when">60 of 60 sessions, every week</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ VERDICT ============ -->
+<section id="verdict">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">01 · The verdict</p><h2>Your problem is not speed. It is showing up.</h2></div>
+    <div class="grid g2">
+      <div class="verdict">
+        <p>You told me you run three days a week. <b>Strava says 1.2.</b> Since 24 Sep 2026 you have logged 11 runs in 9.3 weeks, about 5.2 km a week. Before that, your history has three gaps of 95, 240 and 101 days. Either runs are going unrecorded, or they are not happening. Either way, the plan below cannot work on what is in Strava today.</p>
+        <p>The good news is real. You already have the speed: your fastest kilometre this month was <b>5:48</b>, faster than the 6:00/km that both your 5K and 10K goals need. And you finished your first 10K on 18 Nov. What you lack is the engine to hold that speed, and an engine is built by boring, repeated easy running.</p>
+        <p>Second problem: <b>you start too fast.</b> In your 10K you ran the first kilometre in 6:03, crashed to 8:54 by km 5, and walked parts of km 4 to 7. Then you ran km 10 in 7:09. You had the fitness for a far better time; your pacing threw it away.</p>
+        <p>Third: <b>weight gain and endurance pull against each other.</b> Every extra kilometre burns food you need for growth. So the plan caps running at three sessions, makes two of them easy, and puts the calories where your body can use them.</p>
+      </div>
+      <div class="grid" style="align-content:start">
+        <div class="card dark">
+          <p class="eyebrow" style="color:var(--signal)">The three things that decide everything</p>
+          <ol style="margin:0; padding-left:20px; font-size:17px">
+            <li style="margin-bottom:10px"><b>Log every session in Strava</b>, runs and gym. If it is not logged, it did not happen. This is how I can review you again in 4 weeks.</li>
+            <li style="margin-bottom:10px"><b>Run easy, really easy, two days out of three</b>: 7:40–8:20/km. It will feel embarrassingly slow. That is correct.</li>
+            <li><b>Eat on the clock, not on hunger</b>: ~2,650 kcal and ~120 g protein a day, in six fixed slots.</li>
+          </ol>
+        </div>
+        <div class="callout">
+          <h4>How I read your goals</h4>
+          <p class="small" style="margin:0">"Run at 4–5 km pace for longer runs" — I read this as running long runs at <b>4:00–5:00 min per km</b>. Honest answer: a 5:00/km long run needs roughly a 45-minute 10K; 4:xx needs about 38–40 minutes. That is a 2028 goal, not a 2027 one. I've set a staged path to it in <a href="#goals">Goals</a>. If you meant something else, tell me and I'll rework that part.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATUS ============ -->
+<section id="status">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">02 · Where you are</p><h2>Everything Strava knows about you</h2><p>18 runs from 7 Jul 2025 to 18 Nov 2026. No heart-rate data, no gym sessions logged. Numbers here come straight from Strava unless marked as my calculation.</p></div>
+
+    <div class="grid g4">
+      <div class="card stat"><div class="l">Total logged</div><div class="v">83.8 km</div><div class="d muted">18 runs · 9 h 58 min</div></div>
+      <div class="card stat"><div class="l">5K best (Strava PR)</div><div class="v">31:30</div><div class="d down">Set Oct 2025 · not beaten since</div></div>
+      <div class="card stat"><div class="l">10K best</div><div class="v">1:17:15</div><div class="d up">First 10K · 18 Nov 2026</div></div>
+      <div class="card stat"><div class="l">Strava 5K estimate</div><div class="v">32:27</div><div class="d muted">Strava's prediction, not a run</div></div>
+      <div class="card stat"><div class="l">Fastest 1K</div><div class="v">5:34</div><div class="d muted">Oct 2025 · this month: 5:48</div></div>
+      <div class="card stat"><div class="l">Runs per week, since 24 Sep</div><div class="v">1.2</div><div class="d down">Target 3.0</div></div>
+      <div class="card stat"><div class="l">Km per week, since 24 Sep</div><div class="v">5.2</div><div class="d down">Target 14 → 27</div></div>
+      <div class="card stat"><div class="l">Weekly streak</div><div class="v">3 wks</div><div class="d down">No run yet this week (Pending)</div></div>
+    </div>
+
+    <div class="chart mt">
+      <div class="ct">Every day since July 2025 — did you run?</div>
+      <div class="cs">Each square is one day; columns are weeks (Mon at top). Darker = longer run.</div>
+      <div class="heat-months" id="heatMonths"></div>
+      <div class="heat" id="heat" role="img" aria-label="Calendar heatmap of runs from July 2025 to November 2026: 18 runs, clustered in July 2025, October 2025, June 2026 and October to November 2026, with long gaps between."></div>
+      <div class="legend-row mt" style="margin-top:8px">
+        <span><span class="sw" style="background:#EFEBE4"></span>No run</span>
+        <span><span class="sw" style="background:#C9D8F3"></span>&lt; 3 km</span>
+        <span><span class="sw" style="background:#8FB0E6"></span>3–6 km</span>
+        <span><span class="sw" style="background:#3B6BC4"></span>6–9 km</span>
+        <span><span class="sw" style="background:#1F3F80"></span>9 km +</span>
+      </div>
+      <div class="cf">Three long gaps: 95 days (Jul–Oct 2025), 240 days (Oct 2025–Jun 2026), 101 days (Jun–Sep 2026). The 18-day gap from 16 Oct to 3 Nov 2026 lines up with travel. Travel is where your running dies; the plan has a <a href="#recovery">travel protocol</a> for it.</div>
+    </div>
+
+    <div class="grid g2 mt">
+      <div class="chart">
+        <div class="ct">Average pace, every run</div>
+        <div class="cs">Minutes per km. Higher on the chart = faster. Goal line = 6:00/km.</div>
+        <div class="cv"><canvas id="cPace"></canvas></div>
+        <div class="cf">Short runs (2–2.5 km) sit at 6:45–6:50. Longer runs (6+ km) sit at 7:40–7:45. That 55-second gap is your endurance gap.</div>
+      </div>
+      <div class="chart">
+        <div class="ct">Kilometres per week, last 10 weeks</div>
+        <div class="cs">Weeks starting Monday. Plan starts at 14 km in week 1.</div>
+        <div class="cv"><canvas id="cWeekly"></canvas></div>
+        <div class="cf">Your best week was 10.2 km. Two of the last 10 weeks had zero runs, and this week has none yet.</div>
+      </div>
+    </div>
+
+    <div class="grid g2 mt">
+      <div class="chart">
+        <div class="ct">Your 10K, kilometre by kilometre (18 Nov 2026)</div>
+        <div class="cs">Split times from the GPS stream (my calculation). Lower bar = faster.</div>
+        <div class="cv"><canvas id="cSplits"></canvas></div>
+        <div class="cf">Km 1 at 6:03 was faster than your goal 10K pace. By km 5 you were at 8:54 and the GPS shows you stopped moving for stretches of km 4–7. You then sped up to 7:09 for km 10. An even 7:44 every kilometre would have given you the same time with far less suffering, and an even 7:20 was within reach.</div>
+      </div>
+      <div class="chart">
+        <div class="ct">Your 5K PR run, kilometre by kilometre (16 Oct 2025)</div>
+        <div class="cs">Same pattern a year earlier: fast start, slow fade.</div>
+        <div class="cv"><canvas id="cSplits5"></canvas></div>
+        <div class="cf">5:36 → 6:14 → 6:31 → 6:33 → 6:39. Starting 25 seconds slower would likely have made the whole run faster.</div>
+      </div>
+    </div>
+
+    <details class="mt">
+      <summary>Show every run as a table</summary>
+      <div class="tw mt" style="margin-top:12px"><table id="runTable"><thead><tr><th>Date</th><th>Name</th><th class="n">Distance</th><th class="n">Moving time</th><th class="n">Avg pace</th><th>Time of day</th></tr></thead><tbody></tbody></table></div>
+      <p class="small muted mt">Elevation is left out on purpose: your 2025 and June 2026 runs show ~22 m of climb per km and the later ones ~5 m on the same town routes, which points to a phone or GPS change rather than real hills.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ GOOD BAD ============ -->
+<section id="goodbad">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">03 · Honest review</p><h2>What's working, what isn't, and the fix for each</h2></div>
+    <div class="grid g2 gb">
+      <div class="card">
+        <h3><span class="pill good">✓ Going well</span></h3>
+        <ul>
+          <li><b>You finished a 10K.</b><div class="ev">10.19 km on 18 Nov 2026, your longest run ever and 33% further than your previous longest (7.67 km, Oct 2025).</div></li>
+          <li><b>The speed already exists.</b><div class="ev">Fastest 1K this month: 5:48. Your goal pace for both the 5K and the 10K is 6:00. You are not trying to build speed from nothing; you are trying to hold it longer.</div></li>
+          <li><b>Your most active stretch ever.</b><div class="ev">11 runs since 24 Sep 2026, against 7 in the 14 months before. The habit is forming. Don't break it.</div></li>
+          <li><b>Long runs are at the right effort.</b><div class="ev">Your 6–10 km runs average 7:40–7:45/km, which sits inside Strava's Zone 2 for you (7:11–8:21). That's the right pace for building endurance.</div></li>
+          <li><b>Weight is moving.</b><div class="ev">55 kg in mid-November, 56 kg now. Some of that is water and food in the gut; the trend over the next four Sundays is what counts.</div></li>
+          <li><b>The food system already exists.</b><div class="ev">You own an air fryer, have a meal template and a Sunday prep block from November. This plan builds on it rather than replacing it.</div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="pill bad">✗ Not working</span></h3>
+        <ul>
+          <li><b>Consistency.</b><div class="ev">1.2 runs and 5.2 km a week since late September. Three gaps of 95–240 days in your history.</div><div class="fix">Fixed days (Mon / Wed / Sat), a 25-minute minimum that counts as "done", and a travel protocol.</div></li>
+          <li><b>You start too fast.</b><div class="ev">10K: 6:03 first km → 8:54 at km 5. 5K PR: 5:36 first km → 6:39 at km 5.</div><div class="fix">First km of every run is the slowest. Race plans below give you exact splits.</div></li>
+          <li><b>Sudden jumps.</b><div class="ev">6.4 km on 14 Nov, then 10.2 km four days later. 18 days off, then straight back to 2.4 km and 2.5 km. Big jumps are how new runners get shin splints.</div><div class="fix">Long run grows 5 minutes a week, with a lighter week every 4th.</div></li>
+          <li><b>Most runs are too short.</b><div class="ev">7 of your 11 runs since late September were about 2–4 km. That's long enough to get tired, not long enough to build endurance.</div><div class="fix">Minimum easy run becomes 30 minutes (~4 km).</div></li>
+          <li><b>You've lost ground since 2025.</b><div class="ev">5K PR 31:30 and 1K 5:34 were set in Oct 2025. Nothing since has matched them.</div><div class="fix">Nothing new. Consistency gets this back in ~6 weeks.</div></li>
+          <li><b>No heart-rate data, no gym logs.</b><div class="ev">Strava can't tell how hard a run was for you, or anything about your lifting.</div><div class="fix">Use the talk test for now. Log gym as "Weight Training" in Strava. Update your Strava weight from 55 to 56 kg.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GOALS ============ -->
+<section id="goals">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">04 · Goals</p><h2>Your goals, a reality check, and the ones I'm adding</h2></div>
+    <div class="tw"><table>
+      <thead><tr><th>Goal</th><th>Where you are</th><th>Target date</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td><b>Reach 60 kg</b></td><td>56 kg</td><td>~20 Mar 2027 (16 weeks at +0.25 kg/wk)</td><td><span class="pill good">Realistic</span> if you hit calories 6 days of 7.</td></tr>
+        <tr><td><b>5K under 30 min</b></td><td>PR 31:30 (2025) · Strava estimate 32:27</td><td>Sat 27 Feb 2027</td><td><span class="pill good">Realistic</span> On the expected line you hit ~29:37. On the bad line, ~30:41.</td></tr>
+        <tr><td><b>10K under 60 min</b></td><td>1:17:15 with walking</td><td>Sat 17 Apr 2027 · backup Oct–Nov 2027</td><td><span class="pill info">Stretch</span> Expected line gives ~59:41: tight. Needs your long run to reach 13 km.</td></tr>
+        <tr><td><b>Long runs at 4:00–5:00/km</b></td><td>7:40–7:45/km</td><td>5:30 by Dec 2027 · 5:00 in 2028</td><td><span class="pill bad">Not in 2027</span> Staged below.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="mt2">Goals I'm setting for you</h3>
+    <div class="grid g3">
+      <div class="card">
+        <span class="pill info">Running</span>
+        <ul class="mt" style="margin-top:12px">
+          <li><b>36 of 36</b> planned runs logged in weeks 1–12.</li>
+          <li><b>12 km without walking</b> by Sat 20 Mar 2027 (week 16).</li>
+          <li><b>Even splits</b>: no kilometre more than 20 s off target in either time trial.</li>
+          <li><b>Cadence ~165–170 steps/min</b> on easy runs (count steps for 30 s, double it).</li>
+          <li>By Dec 2027: <b>5K 26:00</b>, <b>10K 55:00</b> (5:30/km). That's the road to 5:00/km.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="pill info">Gym · by week 20</span>
+        <ul class="mt" style="margin-top:12px">
+          <li><b>Back squat 60 kg × 5</b> (≈ bodyweight)</li>
+          <li><b>Romanian deadlift 70 kg × 6</b></li>
+          <li><b>Bench press 45 kg × 5</b></li>
+          <li><b>Overhead press 30 kg × 5</b></li>
+          <li><b>6 strict pull-ups</b></li>
+          <li><b>36 of 36</b> gym sessions in weeks 1–12</li>
+        </ul>
+        <p class="small muted" style="margin:6px 0 0">I don't have your current lifts. Test them in week 1 (see Gym) and I'll re-set these.</p>
+      </div>
+      <div class="card">
+        <span class="pill info">Body &amp; recovery</span>
+        <ul class="mt" style="margin-top:12px">
+          <li><b>120 g protein</b> on 6 of 7 days</li>
+          <li><b>Sunday weigh-in</b>, every week, same conditions</li>
+          <li><b>Sleep 7.5 h</b> on 5 of 7 nights (lights out 22:00 for a 05:30 wake)</li>
+          <li><b>Waist</b> grows no more than ~2 cm by 60 kg (keeps the gain mostly lean)</li>
+          <li><b>Zero</b> injury weeks: pain rules in Recovery</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORECAST ============ -->
+<section id="forecast">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">05 · Forecast</p><h2>Where the next 20 weeks take you</h2><p>Three lines per goal. <b>Expected</b> assumes you complete ~90% of sessions. <b>Conservative</b> is what happens if you miss about one in three. <b>Stretch</b> is everything going right. These are my projections, not Strava's.</p></div>
+    <div class="grid g2">
+      <div class="chart">
+        <div class="ct">5K time forecast</div>
+        <div class="cs">Minutes. Lower is better. Start = Strava's 32:27 estimate.</div>
+        <div class="cv tall"><canvas id="cF5"></canvas></div>
+        <details><summary>Show as a table</summary><div class="tw" style="margin-top:8px"><table id="tF5"></table></div></details>
+      </div>
+      <div class="chart">
+        <div class="ct">10K time forecast</div>
+        <div class="cs">Minutes. Lower is better. Week 0 calibrated to your actual 1:17:15.</div>
+        <div class="cv tall"><canvas id="cF10"></canvas></div>
+        <details><summary>Show as a table</summary><div class="tw" style="margin-top:8px"><table id="tF10"></table></div></details>
+      </div>
+    </div>
+    <div class="grid g2 mt">
+      <div class="chart">
+        <div class="ct">Body weight forecast</div>
+        <div class="cs">kg, Sunday weigh-ins. Lines flatten at 60 kg, where you move to maintenance + 100 kcal.</div>
+        <div class="cv tall"><canvas id="cFW"></canvas></div>
+        <details><summary>Show as a table</summary><div class="tw" style="margin-top:8px"><table id="tFW"></table></div></details>
+      </div>
+      <div class="card">
+        <h3>How the forecast is built</h3>
+        <ul class="small">
+          <li><b>5K:</b> start at 32:27, improve ~0.8% a week (expected), slowing by 3% each week as easy gains are used up. Conservative 0.5%, stretch 1.1%.</li>
+          <li><b>10K:</b> the 5K forecast scaled by the standard Riegel formula (10K ≈ 5K × 2.085), plus an endurance penalty that starts at 12% and fades over ~6 weeks as your long run grows. That penalty is what makes week 0 match your real 77 minutes.</li>
+          <li><b>Weight:</b> +0.25 kg/week expected (a ~350 kcal daily surplus), 0.15 conservative, 0.35 stretch.</li>
+          <li><b>Extra weight costs a little speed:</b> roughly 2–3 s/km per kg at your size. Strength gains from the gym should mostly offset it. Built into the expected line.</li>
+        </ul>
+        <div class="callout mt">
+          <h4>What the lines say</h4>
+          <p class="small" style="margin:0">On the expected line you break 30:00 for 5K around week 11 and 60:00 for 10K in week 20, just in time. On the conservative line the 5K goal slips to mid-April and the 10K to around week 38 (late Aug 2027), which really means the cool season, Oct–Nov 2027. The difference between those lines is not talent. It's the number of sessions you skip.</p>
+        </div>
+      </div>
+    </div>
+    <div class="tw mt"><table>
+      <thead><tr><th>Checkpoint</th><th>Date</th><th>Expected</th><th>If you're behind</th></tr></thead>
+      <tbody>
+        <tr><td><b>Week 1 baseline</b></td><td>Sat 5 Dec 2026</td><td>Weight 56.0 · gym lifts tested</td><td>—</td></tr>
+        <tr><td><b>5K benchmark</b></td><td>Sat 23 Jan 2027 (wk 8)</td><td>~30:35 · ~58.0 kg</td><td>Slower than 31:30 → repeat weeks 7–8 before moving on</td></tr>
+        <tr class="key"><td><b>5K time trial</b></td><td>Sat 27 Feb 2027 (wk 13)</td><td>~29:37 · ~59.2 kg</td><td>Miss → retry Sat 13 Mar after wk 15</td></tr>
+        <tr><td><b>Reach 60 kg</b></td><td>~Sat 20 Mar 2027 (wk 16)</td><td>60.0 kg</td><td>No gain 2 weeks running → +200 kcal</td></tr>
+        <tr><td><b>10K benchmark</b></td><td>Sat 27 Mar 2027 (wk 17)</td><td>~60:48 at even pace</td><td>Slower than 63:30 → aim the 10K at Oct–Nov 2027</td></tr>
+        <tr class="key"><td><b>10K time trial</b></td><td>Sat 17 Apr 2027 (wk 20)</td><td>~59:41</td><td>Miss → second attempt in Nov 2027, when it's cool again</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ WEEK ============ -->
+<section id="week">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">06 · The week</p><h2>Same seven days, every week</h2><p>Three runs, three gym sessions, one full rest day. Hard days and heavy-leg days are spread so no session ruins the next one.</p></div>
+    <div class="week">
+      <div class="day run"><div class="dn">Mon</div><div class="dt">Run · Quality</div><div class="dd">Intervals or tempo. The one hard run of the week.</div><div class="dk">60 min · ~2,750 kcal</div></div>
+      <div class="day gym"><div class="dn">Tue</div><div class="dt">Gym A · Squat</div><div class="dd">Squat, bench, row, calves, core.</div><div class="dk">45 min · ~2,650 kcal</div></div>
+      <div class="day run"><div class="dn">Wed</div><div class="dt">Run · Easy</div><div class="dd">Conversational pace + strides. Flushes Tuesday's legs.</div><div class="dk">30–45 min · ~2,650 kcal</div></div>
+      <div class="day gym"><div class="dn">Thu</div><div class="dt">Gym B · Hinge</div><div class="dd">RDL, overhead press, pull-ups, split squats, core.</div><div class="dk">45 min · ~2,650 kcal</div></div>
+      <div class="day gym"><div class="dn">Fri</div><div class="dt">Gym C · Upper</div><div class="dd">Upper body and arms. Light on legs so Saturday stays fresh.</div><div class="dk">45 min · ~2,650 kcal</div></div>
+      <div class="day run"><div class="dn">Sat</div><div class="dt">Run · Long</div><div class="dd">Slow and long. Grows 5 min a week. Time trials happen here.</div><div class="dk">45–95 min · ~2,950 kcal</div></div>
+      <div class="day rest"><div class="dn">Sun</div><div class="dt">Rest + prep</div><div class="dd">Weigh-in, 30 min walk, 15 min mobility, 90-min meal prep.</div><div class="dk">Off · ~2,470 kcal</div></div>
+    </div>
+    <div class="grid g2 mt">
+      <div class="callout bad">
+        <h4>Your 1-hour run window won't cover Saturday</h4>
+        <p class="small" style="margin:0">Mondays and Wednesdays fit in 60 minutes including warm-up. The Saturday long run grows to 75–95 minutes from late January. A sub-60 10K without a 12–13 km long run is unlikely. Block 1h45 on Saturday mornings from week 9, or accept that the 10K moves to Oct–Nov 2027.</p>
+      </div>
+      <div class="callout">
+        <h4>Daily timing (session at 06:15)</h4>
+        <p class="small" style="margin:0">05:30 wake, water · 05:45 banana + dates · 06:15 session · 07:45 breakfast · 11:00 snack · 13:30 lunch · 17:00 air-fryer slot · 20:30 dinner · 22:00 milk, then lights out. If you train in the evening, move the banana + dates to 45 minutes before and keep the rest.</p>
+      </div>
+    </div>
+    <p class="small muted mt">Badminton counts as a hard session for your legs. If you play, do it on Sunday morning and keep it casual, or swap it for Wednesday's easy run. Never the day before a time trial.</p>
+  </div>
+</section>
+
+<!-- ============ RUN ============ -->
+<section id="run">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">07 · Running</p><h2>The 20-week running plan</h2><p>Four phases: <b>Base</b> (get consistent), <b>Build</b> (add one hard session), <b>Sharpen</b> (5K-specific), <b>10K</b> (stretch the engine). Every 4th week is lighter.</p></div>
+
+    <h3>Your paces, in plain words</h3>
+    <p class="muted small">Based on Strava's 32:27 5K estimate and your pace zones. Paces get faster as you do; the "by Feb" column is where they should be after the 5K time trial.</p>
+    <div class="zones">
+      <div class="zone"><div class="zn">Easy</div><div class="zp">7:40–8:20</div><div class="zf">You can talk in full sentences. 80% of your running. By Feb: 7:20–8:00.</div></div>
+      <div class="zone"><div class="zn">Strides</div><div class="zp">~5:00</div><div class="zf">20 seconds fast but relaxed, then walk back. Teaches speed without fatigue.</div></div>
+      <div class="zone"><div class="zn">Tempo</div><div class="zp">6:50</div><div class="zf">"Comfortably hard". You can say 3–4 words at a time. By Feb: 6:20.</div></div>
+      <div class="zone"><div class="zn">Interval</div><div class="zp">6:00</div><div class="zf">Your goal race pace. Hard, controlled, repeatable. By Feb: 5:45–5:55.</div></div>
+      <div class="zone"><div class="zn">Goal race</div><div class="zp">6:00</div><div class="zf">5K in 30:00 and 10K in 60:00 are both exactly 6:00/km.</div></div>
+    </div>
+
+    <h3 class="mt2">How to run each session</h3>
+    <div class="grid g3">
+      <div class="card"><h4>Warm-up (every run, 8 min)</h4><ol class="small"><li>4 min brisk walk into a very slow jog</li><li>Leg swings, 10 forward-back + 10 side-side per leg</li><li>Walking lunges ×10, hip circles ×10</li><li>2 × 20 m A-skips, 2 × 20 m high knees</li></ol><p class="small muted">Cool-down: 5 min walk, then 30 s each calf, hamstring and hip-flexor stretch.</p></div>
+      <div class="card"><h4>Easy run</h4><p class="small">Start at 8:20/km and let it drift to 7:45 if it feels easy. Breathe through your nose for the first 10 minutes. In weeks 1–2 you may run 4 min / walk 1 min if you need to. Finish with strides when listed.</p><p class="small muted">Rule: if you can't talk, you're going too fast. Slow down, even to 8:45.</p></div>
+      <div class="card"><h4>Long run</h4><p class="small">Easy pace, by time not distance. Start slower than your easy runs. Carry water from 60 min (½ tsp salt + 1 tbsp sugar + lemon in 500 ml). In build weeks, run the last 10 minutes at 7:15.</p><p class="small muted">This run is what turns 8:54 at km 5 into 6:00 at km 9.</p></div>
+      <div class="card"><h4>Intervals</h4><p class="small">After the warm-up, run each rep at the listed pace, then jog slowly for the listed rest. The last rep should feel like you could do one more. If you can't hold pace, stop the session there. Cool down 10 min easy.</p></div>
+      <div class="card"><h4>Tempo</h4><p class="small">Steady "comfortably hard" running. Not a race. Start the first block 5 s slower than target. Use a flat route. Total session including warm-up and cool-down stays inside 60 min.</p></div>
+      <div class="card"><h4>Fartlek</h4><p class="small">"Speed play". Inside an easy run, alternate 1 minute quick (~6:15) with 1 minute easy, 8 times. No watch stress. It's the gentlest way to start hard running.</p></div>
+    </div>
+
+    <div class="chart mt2">
+      <div class="ct">Planned weekly kilometres</div>
+      <div class="cs">Estimated from session times at your paces. Your best week so far: 10.2 km.</div>
+      <div class="cv"><canvas id="cPlan"></canvas></div>
+    </div>
+
+    <div class="tw mt"><table id="planTable"><thead><tr><th>Wk</th><th>Starts</th><th>Phase</th><th>Mon · Quality</th><th>Wed · Easy</th><th>Sat · Long</th><th class="n">~km</th></tr></thead><tbody></tbody></table></div>
+
+    <h3 class="mt2">Race-day pacing — print this</h3>
+    <div class="grid g2">
+      <div class="card soft">
+        <h4>5K time trial · Sat 27 Feb 2027 · target 29:50</h4>
+        <div class="tw" style="background:#fff"><table><thead><tr><th>Km</th><th class="n">Split</th><th class="n">Clock</th><th>Feel</th></tr></thead><tbody>
+          <tr><td>1</td><td class="n">6:05</td><td class="n">6:05</td><td>Too easy. Hold back.</td></tr>
+          <tr><td>2</td><td class="n">6:00</td><td class="n">12:05</td><td>Settle.</td></tr>
+          <tr><td>3</td><td class="n">6:00</td><td class="n">18:05</td><td>The hard one. Short steps, quick feet.</td></tr>
+          <tr><td>4</td><td class="n">5:55</td><td class="n">24:00</td><td>Start pushing.</td></tr>
+          <tr><td>5</td><td class="n">5:50</td><td class="n">29:50</td><td>Everything left.</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="card soft">
+        <h4>10K time trial · Sat 17 Apr 2027 · target 59:45</h4>
+        <div class="tw" style="background:#fff"><table><thead><tr><th>Km</th><th class="n">Split</th><th class="n">Clock</th><th>Feel</th></tr></thead><tbody>
+          <tr><td>1–2</td><td class="n">6:05</td><td class="n">12:10</td><td>Easier than it should be.</td></tr>
+          <tr><td>3–5</td><td class="n">6:00</td><td class="n">30:10</td><td>Locked in. No surges.</td></tr>
+          <tr><td>6–8</td><td class="n">5:58</td><td class="n">48:04</td><td>Where you crashed last time. Stay calm.</td></tr>
+          <tr><td>9</td><td class="n">5:55</td><td class="n">53:59</td><td>Push.</td></tr>
+          <tr><td>10</td><td class="n">5:46</td><td class="n">59:45</td><td>Empty the tank.</td></tr>
+        </tbody></table></div>
+        <p class="small muted" style="margin-top:10px">Start by 06:00. In mid-April it's ~25°C at dawn and over 30°C by 08:30.</p>
+      </div>
+    </div>
+
+    <div class="grid g3 mt">
+      <div class="card"><h4>Form cues</h4><ul class="small"><li>Tall: "string pulling the top of your head"</li><li>Lean slightly from the ankles, not the waist</li><li>Feet land under your hips, not out in front</li><li>Quick, light steps: ~165–170 a minute. Use a free metronome app for 2 weeks</li><li>Relaxed hands, elbows at ~90°, swing front-to-back</li></ul></div>
+      <div class="card"><h4>Shoes &amp; gear</h4><ul class="small"><li>Running shoes, not gym trainers. Replace around 600–800 km</li><li>Put the shoes in Strava (Gear) so it tracks mileage</li><li>Run with your phone's GPS or a watch every time</li><li>A heart-rate strap is the best next buy, so future reviews can use real effort data</li></ul></div>
+      <div class="card"><h4>Heat (from March)</h4><ul class="small"><li>Start every run before 07:00</li><li>Add 15–30 s/km to easy pace above 28°C; that's not losing fitness</li><li>Drink 300–500 ml in the hour before</li><li>Weigh before and after a long run: each 1 kg lost ≈ 1 litre to drink back</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GYM ============ -->
+<section id="gym">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">08 · Gym</p><h2>Three 45-minute full-body sessions</h2><p>15 movements, chosen so each one does several jobs: big lifts for size, single-leg and calf work to protect your running, core work that carries over to posture late in a run. Each figure below shows the movement start to finish.</p></div>
+
+    <div class="grid g3">
+      <div class="card"><h4>Why full-body, not a "bro split"</h4><p class="small">Muscle grows when each muscle is trained about twice a week. With 3 gym days, full-body gets every muscle 2–3 hits. A chest day / back day / leg day split would train each only once.</p></div>
+      <div class="card"><h4>The one progression rule</h4><p class="small"><b>Double progression.</b> Each exercise has a rep range (e.g. 6–10). Keep the weight the same until you hit the top of the range on every set. Then add the smallest jump (2.5 kg barbell, next dumbbell) and start again at the bottom.</p></div>
+      <div class="card"><h4>How hard</h4><p class="small">Finish every set with <b>1–3 reps left in the tank</b> (RPE 7–9). Never grind to failure on squats or deadlifts. Lighter weeks (deloads) in weeks 4, 8, 13, 17 and 20: same exercises, half the sets.</p></div>
+    </div>
+
+    <div class="grid g2 mt">
+      <div class="card soft">
+        <h4>Gym warm-up (6 min, every session)</h4>
+        <ol class="small"><li>3 min bike, rower or skipping</li><li>World's greatest stretch ×5 per side</li><li>Bodyweight squats ×10, glute bridges ×10</li><li>Band pull-aparts or arm circles ×15</li><li>First exercise: 2 light warm-up sets (empty bar ×8, ~60% ×5)</li></ol>
+      </div>
+      <div class="card">
+        <h4>Week 1 baseline test</h4>
+        <p class="small">In week 1, for each main lift find the weight you can lift for 8 clean reps with 2 left in the tank. Write it down. That is your starting weight for sets of 5–8. Also: max strict pull-ups, and your waist at the belly button. Send me those numbers and I'll re-set the strength targets.</p>
+      </div>
+    </div>
+
+    <div id="gymDays"></div>
+
+    <div class="callout mt">
+      <h4>If the gym is missing something</h4>
+      <p class="small" style="margin:0">No cable machine → band row or chest-supported dumbbell row. No pull-up bar → lat pulldown, or band-assisted. No squat rack → goblet squat with the heaviest dumbbell, then Bulgarian split squats as the main leg lift. Too crowded → swap exercise order, never skip the first lift of the day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOD ============ -->
+<section id="food">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">09 · Food</p><h2>~2,650 kcal and ~120 g protein, every day</h2><p>Built on your November template: same air fryer, same Blinkit + kirana shopping, same Sunday prep. What changed is the training load, so calories now follow the day type.</p></div>
+
+    <div class="grid g4">
+      <div class="card stat"><div class="l">Maintenance (estimate)</div><div class="v">~2,300</div><div class="d muted">kcal · BMR ~1,425 × activity</div></div>
+      <div class="card stat"><div class="l">Daily target (week average)</div><div class="v">~2,675</div><div class="d muted">kcal · ≈ +375 a day</div></div>
+      <div class="card stat"><div class="l">Protein</div><div class="v">120 g</div><div class="d muted">≈ 2.1 g per kg</div></div>
+      <div class="card stat"><div class="l">Water</div><div class="v">3 L</div><div class="d muted">+ 0.5–1 L on long-run days</div></div>
+    </div>
+
+    <div class="grid g2 mt">
+      <div class="chart">
+        <div class="ct">Calories by day type</div>
+        <div class="cs">Computed from the template plus that day's add-ons (table below).</div>
+        <div class="cv"><canvas id="cKcal"></canvas></div>
+      </div>
+      <div class="card">
+        <h4>Where the calories come from (base template)</h4>
+        <div class="macro mt" id="macroBar" style="margin-top:12px"></div>
+        <div class="legend-row" id="macroLegend" style="margin-top:10px"></div>
+        <ul class="small mt">
+          <li><b>Protein</b> builds muscle. Spread across 5–6 meals of 20–35 g, because your body uses it better in doses.</li>
+          <li><b>Carbs</b> fuel your runs. At ~370 g they're the biggest lever; rice, roti, oats, banana, dates.</li>
+          <li><b>Fat</b> is the easy calorie source when appetite is low: peanut butter, peanuts, ghee, milk.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="mt2">The daily template</h3>
+    <p class="muted small">Gym-day version. Values are approximate, from standard Indian food composition figures; branded paneer, milk and peanut butter vary by ±10%. Check your labels.</p>
+    <div class="tw"><table id="tmplTable"><thead><tr><th>Time</th><th>Meal</th><th>What exactly</th><th class="n">kcal</th><th class="n">Protein</th><th class="n">Carbs</th><th class="n">Fat</th></tr></thead><tbody></tbody></table></div>
+
+    <div class="tw mt"><table id="adjTable"><thead><tr><th>Day</th><th>Change to the template</th><th class="n">kcal</th><th class="n">Protein</th></tr></thead><tbody></tbody></table></div>
+
+    <h3 class="mt2">A 7-day rotation, so it doesn't get boring</h3>
+    <p class="muted small">Pre-session, 11 AM snack and bedtime milk stay as in the template. Totals include each day's add-ons. Single days land within ~150 kcal of their target; the weekly average is what moves the scale.</p>
+    <div class="tw"><table id="rotTable"><thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>17:00 slot</th><th>Dinner</th><th class="n">kcal</th><th class="n">Protein</th></tr></thead><tbody></tbody></table></div>
+
+    <div class="grid g3 mt">
+      <div class="card"><h4>Protein swaps (≈ 25 g each)</h4><ul class="small"><li>150 g paneer</li><li>50 g dry soya chunks</li><li>110 g raw chicken breast</li><li>4 eggs</li><li>1 scoop whey (optional)</li><li>300 g Greek yoghurt / hung curd</li><li>2 katori dal + 1 katori curd</li></ul></div>
+      <div class="card"><h4>When you're not hungry</h4><ul class="small"><li>Drink calories: the <a href="#recipes">mass shake</a> is ~590 kcal in 3 minutes</li><li>Add 1 tsp ghee to dal and roti: +45 kcal each, no volume</li><li>Keep peanuts + makhana jars on the desk</li><li>Never skip a slot. Eat half of it instead</li></ul></div>
+      <div class="card"><h4>Supplements: short list</h4><ul class="small"><li><b>Creatine monohydrate</b> 3–5 g daily, any time, with water. The best-evidenced supplement for strength and muscle. Skip if you have kidney problems.</li><li><b>Whey</b> optional: only if protein falls short. Buy from the brand's own store or an authorised seller.</li><li><b>Vitamin D &amp; B12</b>: get a blood test before taking them. Both are commonly low in India.</li><li>Skip mass gainers and fat burners.</li></ul></div>
+    </div>
+
+    <div class="grid g2 mt">
+      <div class="card">
+        <h4>Weekly shopping list</h4>
+        <p class="small"><b>Blinkit, twice a week:</b> toned milk 1 L/day · curd 1.4 kg · paneer 400 g · eggs 12 · chicken breast 300 g · bananas 14 · capsicum, onion, tomato, cucumber, spinach, lemons, coriander · sweet potato 400 g</p>
+        <p class="small" style="margin:0"><b>Kirana, monthly:</b> atta 10 kg · rice 5 kg · toor + moong dal 3 kg · kabuli chana / rajma 2 kg · besan 1 kg · sattu 1 kg · oats 2 kg · soya chunks 1 kg · peanut butter 1.5 kg · peanuts 1 kg · makhana 500 g · dates 500 g · almonds 250 g · chia 250 g · mustard oil, ghee, spices, ginger-garlic paste · creatine 250 g</p>
+      </div>
+      <div class="card">
+        <h4>Sunday 90-minute prep (as in November)</h4>
+        <ol class="small"><li>0–15 min: marinate paneer, soya and chicken boxes (lasts 4 days)</li><li>15–45: pressure-cook a chana or rajma batch, 4 portions</li><li>15–45 (in parallel): boil 6 eggs</li><li>45–65: air-fry 250 g peanuts + 200 g makhana into jars</li><li>65–80: chop onion, tomato, capsicum into one box</li><li>80–90: 3 jars of overnight protein oats</li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECIPES ============ -->
+<section id="recipes">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">10 · Recipes</p><h2>Nine recipes that cover the whole plan</h2><p>Per-serving numbers are calculated from the ingredients listed. Your air fryer: preheat 4 minutes, single layer, every time.</p></div>
+    <div class="grid g3" id="recipeGrid"></div>
+  </div>
+</section>
+
+<!-- ============ RECOVERY ============ -->
+<section id="recovery">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">11 · Recovery</p><h2>You grow on the days you don't train</h2><p>Training is the signal. Sleep and food are where the change actually happens.</p></div>
+    <div class="grid g3">
+      <div class="card"><h4>Sleep</h4><ul class="small"><li>Your plan has 22:30 → 05:30 = 7 h. For this block, make it <b>22:00 → 05:30</b> (7.5 h)</li><li>Before Monday's quality run and Saturday's long run, 22:00 is non-negotiable</li><li>Phone charging outside the bedroom from 21:30</li><li>A 20-minute nap after 13:30 lunch counts</li></ul></div>
+      <div class="card"><h4>Sunday rest day</h4><ul class="small"><li>30–40 min walk, ideally outdoors in morning light</li><li>15 min mobility (below)</li><li>Eat the full template. Rest days are growth days, not diet days</li><li>Weigh-in, meal prep, look at the week</li></ul></div>
+      <div class="card"><h4>15-minute mobility (Sun + after Sat long run)</h4><ol class="small"><li>Couch stretch, 60 s per side (hip flexors)</li><li>Calf stretch on a step, 60 s per side</li><li>90/90 hip switches ×10</li><li>Hamstring floss ×10 per side</li><li>Thoracic rotations ×8 per side</li><li>Child's pose, 60 s</li></ol></div>
+    </div>
+    <div class="grid g2 mt">
+      <div class="card">
+        <h4>Pain rules: the traffic light</h4>
+        <div class="tw" style="margin-top:8px"><table><tbody>
+          <tr><td><span class="pill good">Green</span></td><td class="small">General muscle soreness, gone after warm-up. Train as planned.</td></tr>
+          <tr><td><span class="pill info" style="background:#F6EDC9;color:#6B5300">Amber</span></td><td class="small">Pain on one side, or at one spot (shin, knee, Achilles, foot), 3–4 out of 10 that stays the same during the run. Replace the run with a walk or cycle; skip leg lifts for 2 days.</td></tr>
+          <tr><td><span class="pill bad">Red</span></td><td class="small">Pain that gets worse as you run, makes you limp, hurts when you press one spot on a bone, or wakes you up. Stop. No running for 5 days. If it isn't clearly better, see a doctor or physiotherapist.</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="card" id="travel">
+        <h4>Travel protocol</h4>
+        <p class="small">Your history shows trips are when running stops: the 16 Oct–3 Nov gap is one. Travel is fine. Stopping completely is what costs you 6 weeks.</p>
+        <ul class="small"><li><b>Minimum:</b> 2 runs × 25 min easy per travel week. Pack the shoes first.</li><li><b>No gym?</b> 20-min hotel circuit, 3 rounds: 15 squats, 10 push-ups, 12 lunges/leg, 10 pike push-ups, 30 s plank, 15 glute bridges.</li><li><b>Food:</b> protein first at every meal. Eggs, paneer, dal, curd, chicken exist everywhere in India. Carry peanuts.</li><li><b>Coming back:</b> after 7+ days off, repeat the previous week instead of jumping ahead.</li><li>For the Dec 24–Jan 3 holiday block, treat weeks 4–5 as travel weeks if you're away.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRACK ============ -->
+<section id="track">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">12 · Tracking</p><h2>Six numbers, once a week</h2><p>Every Sunday after the weigh-in. Takes 5 minutes. If a number is off two weeks in a row, the rule beside it tells you what to change.</p></div>
+    <div class="tw"><table>
+      <thead><tr><th>Number</th><th>Target</th><th>Where it comes from</th><th>If it's off two weeks running</th></tr></thead>
+      <tbody>
+        <tr><td><b>Runs done</b></td><td>3 / 3</td><td>Strava</td><td>Cut the session length, never the session. 25 min still counts.</td></tr>
+        <tr><td><b>Gym sessions done</b></td><td>3 / 3</td><td>Strava "Weight Training"</td><td>Do Gym A and B only; drop C before dropping a run.</td></tr>
+        <tr><td><b>Sunday weight</b></td><td>+0.2 to +0.3 kg / week</td><td>Same scale, after toilet, before food</td><td>No gain: +200 kcal (1 tbsp PB + 200 ml milk). Over +0.4: drop the bedtime milk.</td></tr>
+        <tr><td><b>Protein days</b></td><td>6 / 7 at 120 g</td><td>Tick per day</td><td>Add the mass shake on gym days.</td></tr>
+        <tr><td><b>Easy-run pace</b></td><td>Slower than 7:40</td><td>Strava, Wed run</td><td>Faster than 7:30 means you're racing easy days. Slow down.</td></tr>
+        <tr><td><b>Sleep average</b></td><td>7.5 h</td><td>Phone / watch</td><td>Under 7 h: move the gym session to the evening and sleep until 06:00.</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="grid g2 mt">
+      <div class="card">
+        <h4>Monthly check (last Sunday)</h4>
+        <ul class="small"><li>Waist at belly button (target: +2 cm max by 60 kg)</li><li>Front + side photo, same light, same time</li><li>Top working weight for squat, RDL, bench, OHP; max pull-ups</li><li>Send me your Strava (I can pull it again) and these numbers for a re-plan</li></ul>
+      </div>
+      <div class="card">
+        <h4>This week, before Monday</h4>
+        <ul class="check small">
+          <li>Update Strava weight to 56 kg and add your shoes under Gear</li>
+          <li>Block Mon/Wed/Sat 06:15 run slots and Tue/Thu/Fri gym in your calendar</li>
+          <li>Buy creatine, sattu, dates, chia on the next kirana run</li>
+          <li>Sunday 29 Nov: first weigh-in and the 90-minute prep</li>
+          <li>Monday 30 Nov: week 1, easy 30 min + 4 strides. Slow.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h4>Sources &amp; method</h4>
+    <p>Running data: your Strava account (18 runs, profile, best efforts, pace and HR zones, activity streams), pulled 28 Nov 2026. Splits, weekly totals, gaps, forecasts and all nutrition totals are my calculations. Food values are approximate standard figures for Indian foods; packaged products vary. This is a training plan, not medical advice. If anything in the pain rules goes red, see a professional.</p>
+    <p>Re-check: 27 Dec 2026, after week 4.</p>
+  </div>
+</footer>
+
+<script src="assets/js/vendor/chart.umd.min.js"></script>
+<script>
+(function(){
+"use strict";
+const C1='#3B6BC4', C2='#C2410C', C3='#B08800', INK='#14110F', STONE='#6E665E', GRID='#ECE7DF';
+const fmt=s=>{s=Math.round(s);const m=Math.floor(s/60),x=s%60;return m+':'+String(x).padStart(2,'0');};
+const fmtH=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0');};
+const $=s=>document.querySelector(s);
+
+/* ------------------------------------------------ data (Strava) */
+const RUNS=[
+["2025-07-07","Morning Run",4.13,1713,"07:12"],["2025-07-08","Morning Run",4.81,1971,"06:12"],["2025-07-10","Morning Run",5.39,2218,"07:33"],
+["2025-10-13","Run 15",7.67,3063,"06:37"],["2025-10-16","Morning Run",7.27,2805,"06:56"],["2026-06-13","Evening Run",2.16,952,"19:15"],
+["2026-06-15","Evening Run",4.48,1838,"18:48"],["2026-09-24","Evening Run",2.09,855,"18:39"],["2026-09-30","Morning Run",3.71,1669,"06:52"],
+["2026-10-02","Almost 10k Run",5.99,2689,"06:35"],["2026-10-05","Mid-office Short Run",2.13,897,"18:23"],["2026-10-06","Evening Run",2.34,955,"18:31"],
+["2026-10-09","Morning Run",4.09,1718,"07:12"],["2026-10-16","Morning Run",6.05,2783,"06:54"],["2026-11-03","Evening Run",2.43,1002,"18:07"],
+["2026-11-10","Evening Run",2.51,1016,"18:17"],["2026-11-14","Morning Run",6.39,2971,"07:27"],["2026-11-18","Morning Run",10.19,4730,"07:09"]];
+const SPLITS10=[363,415,440,525,534,507,490,482,451,429];
+const SPLITS5=[336,374,391,393,399];
+
+Chart.defaults.font.family='"Archivo", system-ui, sans-serif';
+Chart.defaults.font.size=12; Chart.defaults.color=STONE;
+Chart.defaults.plugins.legend.labels.boxWidth=12; Chart.defaults.plugins.legend.labels.boxHeight=12;
+Chart.defaults.plugins.legend.labels.useBorderRadius=true; Chart.defaults.plugins.legend.labels.borderRadius=3;
+Chart.defaults.plugins.tooltip.backgroundColor=INK; Chart.defaults.plugins.tooltip.padding=10; Chart.defaults.plugins.tooltip.cornerRadius=8;
+Chart.defaults.maintainAspectRatio=false;
+const grid={color:GRID, drawTicks:false}, border={display:false};
+
+/* run table */
+const tb=$('#runTable tbody');
+RUNS.slice().reverse().forEach(r=>{const d=new Date(r[0]+'T00:00');tb.insertAdjacentHTML('beforeend',`<tr><td>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</td><td>${r[1]}</td><td class="n">${r[2].toFixed(2)} km</td><td class="n">${fmtH(r[3])}</td><td class="n">${fmt(r[3]/r[2])} /km</td><td>${r[4]}</td></tr>`)});
+
+/* heatmap */
+(function(){
+  const start=new Date('2025-07-07T00:00'), end=new Date('2026-11-29T00:00'), today=new Date('2026-11-28T00:00');
+  const map={}; RUNS.forEach(r=>map[r[0]]=r);
+  const h=$('#heat'); let months=''; let lastM=-1; let col=0;
+  for(let d=new Date(start); d<end; d.setDate(d.getDate()+1)){
+    const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const r=map[iso]; let l=0; if(r){l=r[2]<3?1:r[2]<6?2:r[2]<9?3:4;}
+    const i=document.createElement('i'); if(l) i.dataset.l=l; if(d>today) i.className='fut';
+    i.title=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+(r?` — ${r[2].toFixed(2)} km in ${fmtH(r[3])} (${fmt(r[3]/r[2])}/km)`:' — no run');
+    h.appendChild(i);
+    if(d.getDay()===1){ if(d.getMonth()!==lastM){ months+=`<span style="flex:none;width:${16}px;overflow:visible">${d.toLocaleDateString('en-GB',{month:'short'})}${d.getMonth()===0?" '"+String(d.getFullYear()).slice(2):''}</span>`; lastM=d.getMonth(); } else months+='<span style="flex:none;width:16px"></span>'; col++; }
+  }
+  $('#heatMonths').innerHTML=months;
+  // sync scroll of labels with grid
+  h.addEventListener('scroll',()=>{$('#heatMonths').scrollLeft=h.scrollLeft;});
+})();
+
+/* pace chart */
+new Chart($('#cPace'),{type:'line',data:{labels:RUNS.map(r=>new Date(r[0]+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'})),
+  datasets:[{label:'Average pace',data:RUNS.map(r=>r[3]/r[2]),borderColor:C1,backgroundColor:C1,borderWidth:2,pointRadius:RUNS.map(r=>3+r[2]*0.6),pointBorderColor:'#fff',pointBorderWidth:2,pointHoverRadius:8,tension:0},
+            {label:'Goal 6:00/km',data:RUNS.map(()=>360),borderColor:INK,borderWidth:1.5,pointRadius:0,pointHoverRadius:0,borderDash:[]}]},
+  options:{interaction:{mode:'index',intersect:false},scales:{y:{reverse:true,min:330,max:480,ticks:{callback:v=>fmt(v),stepSize:30},grid,border},x:{grid:{display:false},border:{color:'#ccc'},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:7}}},
+  plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.datasetIndex?null:` ${fmt(c.parsed.y)} /km · ${RUNS[c.dataIndex][2].toFixed(2)} km`}}}}});
+
+/* weekly km */
+const WK=[["21 Sep",2.09,1],["28 Sep",9.70,2],["5 Oct",8.56,3],["12 Oct",6.05,1],["19 Oct",0,0],["26 Oct",0,0],["2 Nov",2.43,1],["9 Nov",8.90,2],["16 Nov",10.19,1],["23 Nov",0,0]];
+new Chart($('#cWeekly'),{type:'bar',data:{labels:WK.map(w=>w[0]),datasets:[{label:'km',data:WK.map(w=>w[1]),backgroundColor:C1,borderRadius:{topLeft:4,topRight:4},borderSkipped:'bottom',maxBarThickness:24}]},
+  options:{scales:{y:{min:0,max:16,ticks:{stepSize:4,callback:v=>v+' km'},grid,border},x:{grid:{display:false},border:{color:'#ccc'}}},plugins:{legend:{display:false},tooltip:{callbacks:{title:c=>'Week of '+c[0].label,label:c=>` ${c.parsed.y.toFixed(2)} km · ${WK[c.dataIndex][2]} run${WK[c.dataIndex][2]===1?'':'s'}`}}}}});
+
+/* split charts */
+function splitChart(el,data,even,goal){
+  new Chart(el,{type:'bar',data:{labels:data.map((_,i)=>'Km '+(i+1)),datasets:[
+    {type:'bar',label:'Your split',data:data,backgroundColor:data.map(v=>v>=500?C2:C1),borderRadius:{topLeft:4,topRight:4},borderSkipped:'bottom',maxBarThickness:24,order:2},
+    {type:'line',label:`Even pace (${fmt(even)})`,data:data.map(()=>even),borderColor:STONE,borderWidth:1.5,pointRadius:0,pointHoverRadius:0,order:1},
+    {type:'line',label:'Goal 6:00',data:data.map(()=>goal),borderColor:INK,borderWidth:1.5,pointRadius:0,pointHoverRadius:0,order:0}]},
+    options:{interaction:{mode:'index',intersect:false},scales:{y:{min:300,max:540,ticks:{stepSize:60,callback:v=>fmt(v)},grid,border},x:{grid:{display:false},border:{color:'#ccc'}}},
+    plugins:{legend:{position:'bottom',labels:{filter:i=>true}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fmt(c.parsed.y)}`}}}}});
+}
+splitChart($('#cSplits'),SPLITS10,4635/10,360);
+splitChart($('#cSplits5'),SPLITS5,1890/5,360);
+
+/* forecasts */
+const T0=1947, W=26;
+const sc=[{n:'Conservative',r:.005,c:C2,w:.15},{n:'Expected',r:.008,c:C1,w:.25},{n:'Stretch',r:.011,c:C3,w:.35}];
+const f5=(r,n)=>T0*(1-r*(1-Math.pow(.97,n))/.03);
+const f10=(r,n)=>f5(r,n)*2.085*(1+.12*Math.exp(-n/6));
+const wt=(w,n)=>Math.min(60,56+w*n);
+const weeks=[...Array(W+1).keys()];
+const wdate=n=>{const d=new Date('2026-11-28T00:00');d.setDate(d.getDate()+7*n);return d;};
+const wl=n=>'Wk '+n;
+function fchart(el,fn,goal,goalLab,fmtY,yMin,yMax,step,unit){
+  const ds=sc.map(s=>({label:s.n,data:weeks.map(n=>fn(s,n)),borderColor:s.c,backgroundColor:s.c,borderWidth:2,pointRadius:weeks.map(n=>(n===13||n===20)?4:0),pointBorderColor:'#fff',pointBorderWidth:2,pointHoverRadius:6,tension:.25}));
+  ds.push({label:goalLab,data:weeks.map(()=>goal),borderColor:INK,borderWidth:1.5,pointRadius:0,pointHoverRadius:0});
+  new Chart(el,{type:'line',data:{labels:weeks.map(wl),datasets:ds},options:{interaction:{mode:'index',intersect:false},
+    scales:{y:{min:yMin,max:yMax,ticks:{stepSize:step,callback:fmtY},grid,border},x:{grid:{display:false},border:{color:'#ccc'},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:8}}},
+    plugins:{legend:{position:'bottom'},tooltip:{callbacks:{title:c=>c[0].label+' · '+wdate(c[0].dataIndex).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),label:c=>' '+c.dataset.label+': '+fmtY(c.parsed.y)+unit}}}}});
+}
+fchart($('#cF5'),(s,n)=>f5(s.r,n),1800,'Goal 30:00',v=>fmt(v),1560,2000,60,'');
+fchart($('#cF10'),(s,n)=>f10(s.r,n),3600,'Goal 60:00',v=>fmt(v),3240,4620,180,'');
+fchart($('#cFW'),(s,n)=>wt(s.w,n),60,'Goal 60 kg',v=>(+v).toFixed(1),55,61,1,' kg');
+function ftable(id,fn,fmtV){
+  const rows=[0,4,8,13,17,20,26];
+  $(id).innerHTML='<thead><tr><th>Week</th><th>Date</th>'+sc.map(s=>`<th class="n">${s.n}</th>`).join('')+'</tr></thead><tbody>'+
+    rows.map(n=>`<tr><td>${n}</td><td>${wdate(n).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</td>${sc.map(s=>`<td class="n">${fmtV(fn(s,n))}</td>`).join('')}</tr>`).join('')+'</tbody>';
+}
+ftable('#tF5',(s,n)=>f5(s.r,n),fmt); ftable('#tF10',(s,n)=>f10(s.r,n),fmt); ftable('#tFW',(s,n)=>wt(s.w,n),v=>v.toFixed(1)+' kg');
+
+/* running plan */
+const P=[
+[1,'base','Easy 30′ + 4 strides','Easy 30′','Long 45′ (run-walk OK)',14],
+[2,'base','Easy 35′ + 6 strides','Easy 35′','Long 50′',16],
+[3,'base','Fartlek: 8 × 1′ quick / 1′ easy','Easy 35′ + strides','Long 55′',17],
+[4,'cut','Easy 30′ + strides','Easy 30′','Long 45′',14],
+[5,'build','Tempo 3 × 5′ @ 6:50 (2′ jog)','Easy 40′','Long 60′',19],
+[6,'build','6 × 400 m @ 6:00/km (90″ jog)','Easy 40′ + strides','Long 65′',20],
+[7,'build','Tempo 2 × 10′ @ 6:40 (3′ jog)','Easy 40′','Long 70′',21],
+[8,'cut','5 × 1′ fast / 2′ easy','Easy 35′','5K benchmark — aim ~30:35, even splits',16],
+[9,'build','5 × 800 m @ 6:00/km (2′ jog)','Easy 45′ + strides','Long 75′ (~10 km)',23],
+[10,'build','Tempo 20′ continuous @ 6:35','Easy 45′','Long 80′',24],
+[11,'sharp','4 × 1 km @ 5:55 (2′ jog)','Easy 45′ + strides','Long 70′',22],
+[12,'sharp','6 × 600 m @ 5:45 (2′ jog)','Easy 40′','Long 60′',20],
+[13,'tt','3 × 1 km @ 5:55 (2′ jog)','Easy 30′ + strides','5K TIME TRIAL — sub-30 (Sat 27 Feb)',15],
+[14,'cut','Easy 35′','Easy 40′ + strides','Long 70′',18],
+[15,'build','5 × 1 km @ 5:55 (90″ jog)','Easy 45′','Long 85′ (~11 km)',24],
+[16,'build','Tempo 2 × 15′ @ 6:20 (3′ jog)','Easy 45′ + strides','Long 90′ — 12 km, no walking',26],
+[17,'cut','6 × 400 m @ 5:40 (2′ jog)','Easy 40′','10K benchmark @ 6:05/km — aim ~60:50',20],
+[18,'build','3 × 2 km @ 6:00 (3′ jog)','Easy 45′','Long 95′ (~13 km)',27],
+[19,'build','Tempo 30′ @ 6:15','Easy 40′ + strides','Long 75′',23],
+[20,'tt','4 × 1 km @ 5:55 (2′ jog)','Easy 30′ + strides','10K TIME TRIAL — sub-60 (Sat 17 Apr)',18]];
+const PHASE={base:'Base',build:'Build',sharp:'Sharpen',cut:'Lighter',tt:'Time trial'};
+const ptb=$('#planTable tbody');
+P.forEach(p=>{const d=new Date('2026-11-30T00:00');d.setDate(d.getDate()+7*(p[0]-1));
+  ptb.insertAdjacentHTML('beforeend',`<tr class="${p[1]==='tt'?'hl':''}"><td><b>${p[0]}</b></td><td>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</td><td><span class="tag ${p[1]}">${PHASE[p[1]]}</span></td><td>${p[2]}</td><td>${p[3]}</td><td>${p[1]==='tt'?'<b>'+p[4]+'</b>':p[4]}</td><td class="n">${p[5]}</td></tr>`);});
+new Chart($('#cPlan'),{type:'bar',data:{labels:P.map(p=>'Wk '+p[0]),datasets:[{label:'Planned km',data:P.map(p=>p[5]),backgroundColor:P.map(p=>p[1]==='cut'||p[1]==='tt'?'#9DB6E3':C1),borderRadius:{topLeft:4,topRight:4},borderSkipped:'bottom',maxBarThickness:24},
+  {type:'line',label:'Your best week so far (10.2 km)',data:P.map(()=>10.19),borderColor:INK,borderWidth:1.5,pointRadius:0,pointHoverRadius:0}]},
+  options:{interaction:{mode:'index',intersect:false},scales:{y:{min:0,max:30,ticks:{stepSize:10,callback:v=>v+' km'},grid,border},x:{grid:{display:false},border:{color:'#ccc'},ticks:{maxRotation:0,autoSkip:true}}},
+  plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.datasetIndex?null:` ~${c.parsed.y} km · ${PHASE[P[c.dataIndex][1]]}`, afterLabel:c=>c.datasetIndex?null:' Sat: '+P[c.dataIndex][4]}}}}});
+
+/* ------------------------------------------------ food DB: [kcal, protein, carbs, fat, label] */
+const F={
+banana:[105,1.3,27,.4,'1 banana'],dates:[67,.6,18,0,'3 dates'],
+oats:[228,8,40,4,'60 g oats'],milk300:[174,9.3,14.1,9,'300 ml toned milk'],milk200:[116,6.2,9.4,6,'200 ml toned milk'],milk100:[58,3.1,4.7,3,'100 ml milk'],
+pb:[95,4,3,8,'1 tbsp peanut butter'],chia:[49,1.7,4.2,3.1,'10 g chia'],egg:[72,6.3,.4,4.8,'1 egg'],
+sattu:[156,8.4,24,2.2,'40 g sattu'],almond:[70,2.5,2.6,6.1,'10 almonds'],
+roti:[120,4.2,24,.6,'1 roti (35 g atta)'],dal:[148,6.7,18.6,5.5,'1 katori dal (30 g dry + 1 tsp ghee)'],sabzi:[85,2.5,10,4.5,'1 katori sabzi'],
+curd200:[120,7,9.4,6,'200 g curd'],curd50:[30,1.7,2.3,1.5,'50 g curd'],rice:[175,3.4,39,.3,'1 katori rice (50 g raw)'],
+soya:[173,26,16.5,.3,'50 g soya chunks (dry)'],besan8:[31,1.8,4.6,.5,'8 g besan'],oil:[45,0,0,5,'1 tsp oil'],ghee:[45,0,0,5,'1 tsp ghee'],
+paneer:[265,18.3,1.2,20.8,'100 g paneer'],chicken:[180,34,0,3.9,'150 g chicken breast'],masala:[40,1.2,8,0,'onion-tomato masala'],
+chai:[74,3.1,8.7,3,'chai (100 ml milk, 1 tsp sugar)'],peanuts:[170,7.7,4.8,14.8,'30 g peanuts'],makhana:[104,2.9,23,.1,'30 g makhana'],
+chana:[146,7.7,24.4,2.4,'40 g dry chana / rajma'],besan50:[194,11.2,29,3.4,'50 g besan'],moong:[104,7.3,18.8,.4,'30 g moong dal (soaked)'],
+spot:[172,3.1,40,.2,'200 g sweet potato'],honey:[21,0,5.7,0,'1 tsp honey'],veg:[25,1,5,.2,'onion, tomato, capsicum'],poha:[208,4,46,.7,'60 g poha']
+};
+const tot=items=>items.reduce((a,[k,q])=>{const f=F[k];return [a[0]+f[0]*q,a[1]+f[1]*q,a[2]+f[2]*q,a[3]+f[3]*q];},[0,0,0,0]);
+const desc=items=>items.map(([k,q])=>(q!==1?(q+' × '):'')+F[k][4]).join(' + ');
+const MAR=[['curd50',1],['besan8',1],['oil',1]];
+const SLOT={
+  soya:{n:'Soya chunk tikka + chai',i:[['soya',1],...MAR,['chai',1]]},
+  paneer:{n:'Paneer tikka + chai',i:[['paneer',1],...MAR,['chai',1]]},
+  chicken:{n:'Chicken tikka + chai',i:[['chicken',1],...MAR,['chai',1]]},
+  eggs:{n:'Egg bhurji (3 eggs) + chai',i:[['egg',3],['oil',1],['veg',1],['chai',1]]},
+  snack:{n:'Makhana + peanuts + chai',i:[['makhana',1],['ghee',1],['peanuts',1],['chai',1]]},
+  spot:{n:'Sweet potato fries + 2 eggs',i:[['spot',1],['oil',1],['egg',2]]}
+};
+const TMPL=[
+ {t:'05:45',m:'Pre-session',i:[['banana',1],['dates',1]]},
+ {t:'07:45',m:'Breakfast',i:[['oats',1],['milk300',1],['pb',1],['chia',1]],n:'Protein oats bowl'},
+ {t:'11:00',m:'Snack',i:[['sattu',1],['almond',1]],n:'Sattu drink + almonds'},
+ {t:'13:30',m:'Lunch',i:[['roti',3],['dal',1],['sabzi',1],['curd200',1]]},
+ {t:'17:00',m:'Air-fryer slot',i:SLOT.soya.i,n:SLOT.soya.n},
+ {t:'20:30',m:'Dinner',i:[['roti',2],['chana',1],['oil',1],['sabzi',1]],n:'Chana / rajma + roti'},
+ {t:'22:00',m:'Bedtime',i:[['milk200',1]],n:'Haldi milk'}];
+const base=tot(TMPL.flatMap(x=>x.i));
+const r0=v=>Math.round(v);
+const tt=$('#tmplTable tbody');
+TMPL.forEach(x=>{const s=tot(x.i);tt.insertAdjacentHTML('beforeend',`<tr><td>${x.t}</td><td><b>${x.m}</b>${x.n?'<br><span class="muted small">'+x.n+'</span>':''}</td><td class="small">${desc(x.i)}</td><td class="n">${r0(s[0])}</td><td class="n">${s[1].toFixed(1)} g</td><td class="n">${r0(s[2])} g</td><td class="n">${r0(s[3])} g</td></tr>`)});
+tt.insertAdjacentHTML('beforeend',`<tr class="hl key"><td></td><td>Total</td><td></td><td class="n">${r0(base[0]).toLocaleString('en-IN')}</td><td class="n">${r0(base[1])} g</td><td class="n">${r0(base[2])} g</td><td class="n">${r0(base[3])} g</td></tr>`);
+
+/* macro bar */
+const pk=base[1]*4, ck=base[2]*4, fk=base[3]*9, all=pk+ck+fk;
+const mb=[['Protein',pk,C1],['Carbs',ck,C3],['Fat',fk,C2]];
+$('#macroBar').innerHTML=mb.map(m=>`<div style="width:${m[1]/all*100}%;background:${m[2]}">${Math.round(m[1]/all*100)}%</div>`).join('');
+$('#macroLegend').innerHTML=mb.map((m,i)=>`<span><span class="sw" style="background:${m[2]}"></span>${m[0]} ${r0([base[1],base[2],base[3]][i])} g</span>`).join('');
+
+/* day-type adjustments */
+const ADJ=[
+ ['Mon · Quality run',[['banana',1]],'+1 banana straight after the run'],
+ ['Tue · Gym A',[],'Template as written'],
+ ['Wed · Easy run',[],'Template as written'],
+ ['Thu · Gym B',[],'Template as written'],
+ ['Fri · Gym C',[],'Template as written'],
+ ['Sat · Long run',[['banana',1],['dates',1],['roti',1]],'+1 banana and 3 dates after the run, +1 roti at dinner, salt-sugar-lemon water during'],
+ ['Sun · Rest',[['banana',-1],['dates',-1]],'Skip the pre-session snack; everything else stays']];
+const at=$('#adjTable tbody'); const dayK=[];
+ADJ.forEach(a=>{const s=tot(a[1]);const k=base[0]+s[0],p=base[1]+s[1];dayK.push(k);at.insertAdjacentHTML('beforeend',`<tr><td><b>${a[0]}</b></td><td class="small">${a[2]}</td><td class="n">${r0(k).toLocaleString('en-IN')}</td><td class="n">${r0(p)} g</td></tr>`)});
+const avg=dayK.reduce((a,b)=>a+b,0)/7;
+at.insertAdjacentHTML('beforeend',`<tr class="hl key"><td>Weekly average</td><td></td><td class="n">${r0(avg).toLocaleString('en-IN')}</td><td class="n"></td></tr>`);
+new Chart($('#cKcal'),{type:'bar',data:{labels:ADJ.map(a=>a[0].split(' · ')[0]),datasets:[{label:'kcal',data:dayK,backgroundColor:ADJ.map((a,i)=>i===5?C2:i===6?'#9DB6E3':C1),borderRadius:{topLeft:4,topRight:4},borderSkipped:'bottom',maxBarThickness:24},
+ {type:'line',label:'Maintenance ~2,300',data:dayK.map(()=>2300),borderColor:INK,borderWidth:1.5,pointRadius:0,pointHoverRadius:0}]},
+ options:{interaction:{mode:'index',intersect:false},scales:{y:{min:0,max:3200,ticks:{stepSize:800,callback:v=>v.toLocaleString('en-IN')},grid,border},x:{grid:{display:false},border:{color:'#ccc'}}},
+ plugins:{legend:{position:'bottom'},tooltip:{callbacks:{title:c=>ADJ[c[0].dataIndex][0],label:c=>c.datasetIndex?' Maintenance ~2,300':` ${r0(c.parsed.y).toLocaleString('en-IN')} kcal`}}}}});
+
+/* rotation */
+const BF={oats:{n:'Protein oats bowl',i:TMPL[1].i},chilla:{n:'2 besan-moong chillas + 200 g curd',i:[['besan50',1],['moong',1],['oil',2],['veg',1],['curd200',1]]},poha:{n:'Poha with peanuts + 2-egg omelette',i:[['poha',1],['peanuts',.5],['oil',1],['egg',2]]}};
+const LU={dal:{n:'3 roti, dal, sabzi, curd',i:TMPL[3].i},rice:{n:'2 roti + rice, dal, sabzi, curd',i:[['roti',2],['rice',1],['dal',1],['sabzi',1],['curd200',1]]}};
+const DI={chana:{n:'2 roti + chana / rajma + sabzi',i:TMPL[5].i},chicken:{n:'2 roti + chicken curry (150 g)',i:[['roti',2],['chicken',1],['masala',1],['oil',2]]},paneer:{n:'2 roti + paneer bhurji (100 g)',i:[['roti',2],['paneer',1],['veg',1],['oil',1]]},dalrice:{n:'Dal + rice + 1 roti + sabzi',i:[['dal',1],['rice',1],['roti',1],['sabzi',1]]}};
+const fixed=[TMPL[0].i,TMPL[2].i,TMPL[6].i].flat();
+const ROT=[['Mon','oats','dal','paneer','chana',0],['Tue','chilla','dal','soya','chicken',1],['Wed','oats','rice','chicken','dalrice',2],['Thu','chilla','dal','soya','paneer',3],['Fri','oats','dal','eggs','chana',4],['Sat','poha','rice','paneer','chicken',5],['Sun','oats','dal','snack','paneer',6]];
+const rt=$('#rotTable tbody'); const rotK=[];
+ROT.forEach(r=>{const items=[...fixed,...BF[r[1]].i,...LU[r[2]].i,...SLOT[r[3]].i,...DI[r[4]].i,...ADJ[r[5]][1]];const s=tot(items); rotK.push(s[0]);
+  rt.insertAdjacentHTML('beforeend',`<tr><td><b>${r[0]}</b></td><td class="small">${BF[r[1]].n}</td><td class="small">${LU[r[2]].n}</td><td class="small">${SLOT[r[3]].n}</td><td class="small">${DI[r[4]].n}</td><td class="n">${r0(s[0]).toLocaleString('en-IN')}</td><td class="n">${r0(s[1])} g</td></tr>`)});
+
+/* recipes */
+const REC=[
+ {n:'Protein oats bowl',t:'5 min (or overnight)',s:1,i:[['oats',1],['milk300',1],['pb',1],['chia',1],['banana',1]],
+  ing:['60 g rolled oats','300 ml toned milk','1 tbsp peanut butter','10 g chia seeds','1 banana, sliced','Pinch of cinnamon or elaichi'],
+  st:['Stovetop: simmer oats in milk for 3–4 min, stirring.','Overnight: mix oats, milk and chia in a jar, refrigerate for 6+ hours. Eat cold or warm for 60 s.','Top with peanut butter and banana. Stir the PB in while hot so it melts.'],tip:'The banana here is the pre-session one on non-training mornings. On training days keep the banana for 05:45.'},
+ {n:'Air-fryer soya chunk tikka',t:'30 min incl. marinating',s:1,i:[['soya',1],...MAR],
+  ing:['50 g dry soya chunks','50 g thick curd (hung 15 min if runny)','8 g besan, dry-roasted 60 s','1 tsp mustard oil','½ tsp each: ginger-garlic paste, tandoori masala, red chilli, kasuri methi','Salt, lemon, chaat masala'],
+  st:['Soak chunks in hot salted water for 10 min.','Squeeze hard, 3–4 times, until almost no water comes out. This is the whole dish.','Coat in the marinade, rest 15 min.','Air-fry at 180°C for 12 min, shake at 6. Edges should be dark.','Chaat masala and lemon while hot.'],tip:'Cheapest 26 g of protein you can buy in UP.'},
+ {n:'Air-fryer paneer tikka',t:'25 min',s:1,i:[['paneer',1],...MAR,['veg',1]],
+  ing:['100 g paneer, 2 cm cubes','Same marinade as the soya','Capsicum and onion chunks'],
+  st:['If cold from the fridge, soak cubes in warm salted water 5 min, pat dry (stops rubbery paneer).','Coat, rest 15 min.','Air-fry at 180°C for 10–12 min, shake at 6. Check at 10; past 12 it goes dry.','Chaat masala and lemon.'],tip:'Use 150 g on days you skip eggs or chicken.'},
+ {n:'Pressure-cooker chicken curry',t:'25 min · makes 2',s:2,i:[['chicken',2],['masala',2],['oil',4]],
+  ing:['300 g boneless chicken breast, cubed','2 onions, 2 tomatoes, chopped','4 tsp mustard oil','1 tbsp ginger-garlic paste','1 tsp each: haldi, red chilli, coriander powder, garam masala','Salt, coriander leaves'],
+  st:['Heat oil in the cooker, brown onions 6–7 min.','Add ginger-garlic paste 1 min, then powders with a splash of water 1 min.','Add tomatoes, cook until oil separates (~5 min).','Add chicken and salt, coat well, add 100 ml water.','1 whistle, then 5 min low flame. Rest until pressure drops. Garam masala + coriander.'],tip:'Eat half tonight, refrigerate half for tomorrow (keeps 2 days).'},
+ {n:'Besan-moong chilla',t:'15 min · 2 chillas',s:1,i:[['besan50',1],['moong',1],['oil',2],['veg',1]],
+  ing:['50 g besan','30 g moong dal, soaked 4 h (or overnight) and ground','Onion, tomato, chilli, coriander, chopped fine','½ tsp ajwain, salt, haldi','2 tsp oil'],
+  st:['Whisk besan and ground moong with water into a pourable batter, like dosa batter.','Stir in the vegetables and spices.','Hot tawa, ½ tsp oil, pour a ladle and spread thin.','2 min per side until golden spots appear. Repeat.'],tip:'Pair with 200 g curd for a 30 g protein breakfast.'},
+ {n:'Sattu power drink',t:'2 min',s:1,i:[['sattu',1]],
+  ing:['40 g sattu (4 heaped tbsp)','400 ml cold water','Juice of ½ lemon','¼ tsp roasted jeera powder, black salt','Optional: chopped onion, mint'],
+  st:['Whisk sattu into a little water first to kill lumps.','Add the rest of the water, lemon, jeera and salt.','Drink immediately; it settles.'],tip:'A UP staple for a reason: protein, slow carbs and electrolytes in one glass. Great after Saturday long runs in March–April.'},
+ {n:'Mass shake (for low-appetite days)',t:'3 min',s:1,i:[['milk300',1],['banana',1],['oats',.67],['pb',1],['dates',1]],
+  ing:['300 ml cold milk','1 banana','40 g oats','1 tbsp peanut butter','3 dates, deseeded','Ice, pinch of cinnamon'],
+  st:['Blend oats dry for 10 s into powder.','Add everything else, blend 40 s.','Drink within 30 minutes.'],tip:'Add 1 scoop whey if you use it: +120 kcal, +24 g protein.'},
+ {n:'Chana / rajma batch',t:'40 min · makes 4',s:4,i:[['chana',4],['oil',4],['masala',2]],
+  ing:['160 g kabuli chana or rajma, soaked overnight','2 onions, 2 tomatoes','4 tsp oil','Ginger-garlic paste, chana masala, haldi, chilli, salt','1 tea bag (for dark chole colour, optional)'],
+  st:['Pressure-cook soaked chana with salt (and tea bag) for 5–6 whistles; rajma 7–8.','Make masala: oil, onion until brown, ginger-garlic, powders, tomatoes until oil separates.','Add chana with some cooking water, mash a few, simmer 10 min.','Cool, split into 4 boxes. Freeze 2.'],tip:'Sunday prep item. One katori per dinner.'},
+ {n:'Egg bhurji',t:'10 min',s:1,i:[['egg',3],['oil',1],['veg',1]],
+  ing:['3 eggs','1 tsp oil or butter','Onion, tomato, green chilli, coriander','Haldi, salt, pepper'],
+  st:['Soften onion in oil 2 min, add tomato and chilli 2 min.','Add haldi, salt, then beaten eggs.','Stir on low heat until just set, about 2 min. Pull it off while still soft; it keeps cooking.'],tip:'With 2 roti it is a complete dinner on a no-prep day.'}];
+$('#recipeGrid').innerHTML=REC.map(r=>{const s=tot(r.i).map(v=>v/r.s);return `<div class="recipe"><div class="rh"><h4>${r.n}</h4></div><div class="meta">${r.t} · per serving</div>
+ <div class="mac"><div><b>${r0(s[0])}</b><span>kcal</span></div><div><b>${r0(s[1])} g</b><span>protein</span></div><div><b>${r0(s[2])} g</b><span>carbs</span></div><div><b>${r0(s[3])} g</b><span>fat</span></div></div>
+ <h5>Ingredients</h5><ul>${r.ing.map(x=>'<li>'+x+'</li>').join('')}</ul><h5>Method</h5><ol>${r.st.map(x=>'<li>'+x+'</li>').join('')}</ol><p class="small muted" style="margin:8px 0 0">${r.tip}</p></div>`}).join('');
+
+/* ------------------------------------------------ stick figures */
+const L={t:46,ua:25,fa:23,th:38,sh:38,ft:13,hr:9,nk:5}, G=186;
+const R=d=>d*Math.PI/180, dn=(a,l)=>[Math.sin(R(a))*l,Math.cos(R(a))*l], ad=(p,q)=>[p[0]+q[0],p[1]+q[1]];
+function solve(p){
+  const t=p.t||0, H=[p.hx??100,p.hy??100];
+  const td=[Math.sin(R(t)),-Math.cos(R(t))];
+  const S=[H[0]+td[0]*L.t,H[1]+td[1]*L.t], hc=[S[0]+td[0]*(L.nk+L.hr),S[1]+td[1]*(L.nk+L.hr)];
+  const rel=p.rel?t:0;
+  const leg=(th,sh,toe)=>{const K=ad(H,dn(th,L.th)),A=ad(K,dn(sh,L.sh));const fa=sh-(toe?58:0);const T=[A[0]+Math.cos(R(fa))*L.ft,A[1]-Math.sin(R(fa))*L.ft];return [K,A,T];};
+  const arm=(ua,fa)=>{const E=ad(S,dn(ua+rel,L.ua)),Wr=ad(E,dn(fa+rel,L.fa));return [E,Wr];};
+  const [K,A,T]=leg(p.th||0,p.sh||0,p.toes), [K2,A2,T2]=leg(p.th2??p.th??0,p.sh2??p.sh??0,p.toes2??p.toes);
+  const [E,Wr]=arm(p.ua||0,p.fa||0), [E2,W2]=arm(p.ua2??p.ua??0,p.fa2??p.fa??0);
+  let J={H,S,hc,K,A,T,K2,A2,T2,E,W:Wr,E2,W2,td};
+  let dy=0; const g0=p.g??G;
+  if(p.anchor==='feet') dy=g0-Math.max(A[1],T[1],A2[1],T2[1])-2;
+  else if(p.anchor==='front') dy=g0-Math.max(A[1],T[1])-2;
+  else if(p.anchor==='hands') dy=p.bar-Math.min(J.W[1],J.W2[1]);
+  else if(p.anchor==='low') dy=G-Math.max(...['H','S','K','A','T','K2','A2','T2','E','W','E2','W2'].map(k=>J[k][1]))-4;
+  for(const k in J) if(k!=='td') J[k]=[J[k][0],J[k][1]+dy];
+  return J;
+}
+const ln=(a,b,c,w)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+function equip(J,p,c,ghost){
+  let s=''; const eq=p.eq||[]; const ec=ghost?c:'#1A2A4A';
+  if(eq.includes('bar')) s+=`<circle cx="${J.W[0]}" cy="${J.W[1]}" r="13" fill="${ghost?'none':'#1A2A4A'}" stroke="${ec}" stroke-width="${ghost?1.5:0}"/><circle cx="${J.W[0]}" cy="${J.W[1]}" r="3" fill="${ghost?'none':'#DAD3C7'}"/>`;
+  if(eq.includes('db')||eq.includes('db1')){const d=(W,o)=>`<rect x="${W[0]-9}" y="${W[1]-4}" width="18" height="8" rx="3" fill="${ghost?'none':ec}" stroke="${ec}" stroke-width="${ghost?1.5:0}" opacity="${o}"/>`;s+=d(J.W,1);if(eq.includes('db'))s+=d(J.W2,.55);}
+  if(eq.includes('cable')) s+=ln(J.W,[214,J.W[1]],ghost?c:'#6E665E',1.5);
+  return s;
+}
+function fixedEquip(p){
+  let s=`<line x1="4" y1="${G+1}" x2="216" y2="${G+1}" stroke="#C9C0B3" stroke-width="2"/>`; const eq=p.eq||[];
+  if(p.bench) {const b=p.bench; s+=`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="3" fill="#C9C0B3"/>`; if(b[4]) s+=`<rect x="${b[0]+b[2]/2-3}" y="${b[1]+b[3]}" width="6" height="${G-b[1]-b[3]}" fill="#C9C0B3"/>`;}
+  if(eq.includes('pullbar')) s+=`<line x1="40" y1="${p.bar}" x2="180" y2="${p.bar}" stroke="#1A2A4A" stroke-width="4" stroke-linecap="round"/><line x1="44" y1="${p.bar}" x2="44" y2="${G}" stroke="#C9C0B3" stroke-width="3"/><line x1="176" y1="${p.bar}" x2="176" y2="${G}" stroke="#C9C0B3" stroke-width="3"/>`;
+  if(eq.includes('cable')) s+=`<circle cx="212" cy="${p.cableY||130}" r="5" fill="#C9C0B3"/><rect x="208" y="20" width="8" height="${G-20}" fill="#E4DED4"/>`;
+  return s;
+}
+function inclineBench(J){const n=[-Math.cos(R(-45)),-Math.sin(R(-45))];return `${ln([J.H[0]+n[0]*8-J.td[0]*6,J.H[1]+n[1]*8-J.td[1]*6],[J.S[0]+n[0]*8+J.td[0]*4,J.S[1]+n[1]*8+J.td[1]*4],'#C9C0B3',9)}${ln([J.H[0]-16,J.H[1]+9],[J.H[0]+24,J.H[1]+9],'#C9C0B3',8)}${ln([J.H[0]+2,J.H[1]+9],[J.H[0]+2,G],'#C9C0B3',5)}`;}
+function body(J,p,ghost){
+  const far=ghost?'#D8D0C4':'#9A9187', near=ghost?'#D8D0C4':INK, w=ghost?4:6;
+  let s='';
+  s+=ln(J.H,J.K2,far,w)+ln(J.K2,J.A2,far,w)+ln(J.A2,J.T2,far,w-1);
+  s+=ln(J.S,J.E2,far,w-.5)+ln(J.E2,J.W2,far,w-.5);
+  s+=ln(J.H,J.S,near,w+3);
+  s+=`<circle cx="${J.hc[0].toFixed(1)}" cy="${J.hc[1].toFixed(1)}" r="${L.hr}" fill="${ghost?'none':near}" stroke="${near}" stroke-width="${ghost?2:0}"/>`;
+  s+=ln(J.H,J.K,near,w)+ln(J.K,J.A,near,w)+ln(J.A,J.T,near,w-1);
+  s+=ln(J.S,J.E,near,w-.5)+ln(J.E,J.W,near,w-.5);
+  return s;
+}
+/* front view (lateral raise) */
+function front(a,ghost){
+  const c=ghost?'#D8D0C4':INK, cx=110, sy=72, hy=122, w=ghost?4:6; let s='';
+  s+=`<circle cx="${cx}" cy="${sy-16}" r="10" fill="${ghost?'none':c}" stroke="${c}" stroke-width="${ghost?2:0}"/>`;
+  s+=ln([cx-16,sy],[cx+16,sy],c,w)+ln([cx,sy],[cx,hy],c,w+3)+ln([cx-10,hy],[cx+10,hy],c,w);
+  s+=ln([cx-9,hy],[cx-12,hy+32],c,w)+ln([cx-12,hy+32],[cx-13,G-2],c,w)+ln([cx+9,hy],[cx+12,hy+32],c,w)+ln([cx+12,hy+32],[cx+13,G-2],c,w);
+  [-1,1].forEach(sd=>{const sh=[cx+sd*16,sy];const e=[sh[0]+sd*Math.sin(R(a))*24,sh[1]+Math.cos(R(a))*24];const h=[e[0]+sd*Math.sin(R(a*.95))*22,e[1]+Math.cos(R(a*.95))*22];
+    s+=ln(sh,e,c,w-.5)+ln(e,h,c,w-.5)+`<rect x="${h[0]-4}" y="${h[1]-9}" width="8" height="18" rx="3" fill="${ghost?'none':'#1A2A4A'}" stroke="${ghost?c:'none'}" stroke-width="1.5"/>`;});
+  return `<line x1="4" y1="${G+1}" x2="216" y2="${G+1}" stroke="#C9C0B3" stroke-width="2"/>`+s;
+}
+/* poses */
+const EX={
+ squat:{a:{t:6,th:0,sh:0,ua:-35,fa:170,rel:true,anchor:'feet',hx:100,eq:['bar']},b:{t:40,th:86,sh:-34,ua:-35,fa:170,rel:true,anchor:'feet',hx:88,eq:['bar']}},
+ bench:{a:{t:90,hx:70,hy:118,th:-62,sh:0,ua:180,fa:180,eq:['bar'],bench:[44,125,110,9,1]},b:{t:90,hx:70,hy:118,th:-62,sh:0,ua:-42,fa:176,eq:['bar'],bench:[44,125,110,9,1]}},
+ row:{a:{t:74,th:18,sh:-6,th2:-6,sh2:-4,ua:0,fa:0,ua2:28,fa2:28,anchor:'feet',hx:82,eq:['db1'],bench:[132,124,70,10,1]},b:{t:74,th:18,sh:-6,th2:-6,sh2:-4,ua:-78,fa:2,ua2:28,fa2:28,anchor:'feet',hx:82,eq:['db1'],bench:[132,124,70,10,1]}},
+ calf:{a:{t:0,ua:4,fa:4,anchor:'feet',hx:104,g:172,eq:['db'],bench:[96,172,52,14,0]},b:{t:0,ua:4,fa:4,toes:true,anchor:'feet',hx:104,g:172,eq:['db'],bench:[96,172,52,14,0]}},
+ deadbug:{a:{t:90,hx:92,hy:176,th:180,sh:-90,th2:180,sh2:-90,ua:180,fa:180,ua2:180,fa2:180},b:{t:90,hx:92,hy:176,th:-98,sh:-98,th2:180,sh2:-90,ua:180,fa:180,ua2:96,fa2:96}},
+ rdl:{a:{t:2,th:0,sh:0,ua:0,fa:0,anchor:'feet',hx:104,eq:['bar']},b:{t:72,th:28,sh:-10,ua:-14,fa:-14,anchor:'feet',hx:84,eq:['bar']}},
+ ohp:{a:{t:0,ua:38,fa:172,anchor:'feet',hx:102,eq:['bar']},b:{t:-4,ua:178,fa:180,anchor:'feet',hx:102,eq:['bar']}},
+ pullup:{a:{t:-4,th:8,sh:-28,ua:174,fa:178,anchor:'hands',bar:24,hx:108,eq:['pullbar']},b:{t:-10,th:14,sh:-30,ua:12,fa:176,anchor:'hands',bar:24,hx:108,eq:['pullbar']}},
+ bss:{a:{t:8,th:16,sh:-4,th2:-24,sh2:-112,ua:2,fa:2,anchor:'front',hx:112,eq:['db'],bench:[18,140,48,12,1]},b:{t:18,th:78,sh:-22,th2:-4,sh2:-96,ua:2,fa:2,anchor:'front',hx:100,eq:['db'],bench:[18,140,48,12,1]}},
+ knee:{a:{t:0,th:0,sh:0,ua:180,fa:180,anchor:'hands',bar:24,hx:108,eq:['pullbar']},b:{t:-8,th:96,sh:4,ua:180,fa:180,anchor:'hands',bar:24,hx:104,eq:['pullbar']}},
+ incline:{a:{t:-45,hx:92,hy:140,th:88,sh:2,ua:-28,fa:168,anchor:'feet',eq:['db'],incl:true},b:{t:-45,hx:92,hy:140,th:88,sh:2,ua:172,fa:174,anchor:'feet',eq:['db'],incl:true}},
+ crow:{a:{t:14,hx:66,hy:148,th:84,sh:62,ua:92,fa:92,eq:['cable'],bench:[38,154,58,10,1],cableY:120},b:{t:-6,hx:66,hy:148,th:84,sh:62,ua:-42,fa:88,eq:['cable'],bench:[38,154,58,10,1],cableY:120}},
+ lat:{front:true,a:10,b:84},
+ curl:{a:{t:0,ua:2,fa:2,anchor:'feet',hx:104,eq:['db']},b:{t:0,ua:6,fa:150,anchor:'feet',hx:104,eq:['db']}},
+ tri:{a:{t:2,ua:172,fa:176,anchor:'feet',hx:104,eq:['db1']},b:{t:2,ua:166,fa:-18,anchor:'feet',hx:104,eq:['db1']}},
+ slcalf:{a:{t:0,ua:4,fa:4,th2:-6,sh2:-84,anchor:'front',hx:104,g:172,eq:['db1'],bench:[96,172,52,14,0]},b:{t:0,ua:4,fa:4,th2:-6,sh2:-84,toes:true,toes2:false,anchor:'front',hx:104,g:172,eq:['db1'],bench:[96,172,52,14,0]}}
+};
+const lerp=(a,b,k)=>{const o={};for(const key in b){if(typeof b[key]==='number'&&typeof a[key]==='number')o[key]=a[key]+(b[key]-a[key])*k;else o[key]=k<.5?a[key]:b[key];}for(const key in a)if(!(key in o))o[key]=a[key];return o;};
+function render(svg,key,k){
+  const e=EX[key];
+  if(e.front){svg.innerHTML=front(e.a,true)+front(e.a+(e.b-e.a)*k,false);return;}
+  const p=lerp(e.a,e.b,k), g=solve(e.a), J=solve(p);
+  let s=fixedEquip(p);
+  if(p.incl) s+=inclineBench(J);
+  s+=body(g,e.a,true)+equip(g,e.a,'#D8D0C4',true);
+  s+=body(J,p,false)+equip(J,p,INK,false);
+  svg.innerHTML=s;
+}
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const phase=t=>{const c=(t%3200)/3200; if(c<.12)return 0; if(c<.47)return ease((c-.12)/.35); if(c<.6)return 1; if(c<.95)return 1-ease((c-.6)/.35); return 0;};
+
+/* gym days */
+const DAYS=[
+ {d:'Tuesday',k:'Gym A · Squat day',tm:'~43 min',ex:[
+  {f:'squat',n:'Back squat',rx:['4 × 5–8','Rest 2–2.5 min','Tempo 2-0-1'],w:'The single best lift for legs and overall mass. Builds the quads and glutes that carry you through km 7–10.',
+   how:['Bar on upper back, not neck. Hands just outside shoulders.','Feet shoulder-width, toes out 15–30°.','Breathe in, brace your stomach like you\'re about to be punched.','Sit down between your heels; knees travel over toes.','Go until hip crease is at or just below knee level, then drive up.'],
+   no:['Knees caving in','Heels lifting','Rounding the lower back at the bottom','Half reps with too much weight'],swap:'Goblet squat (beginner or no rack)',q:'back squat form'},
+  {f:'bench',n:'Bench press',rx:['3 × 6–10','Rest 2 min'],w:'Chest, front shoulders and triceps: the "upper body size" lift.',
+   how:['Eyes under the bar, feet flat, slight arch in upper back.','Squeeze shoulder blades together and down.','Lower the bar to lower chest with elbows ~45° from your body.','Touch, then press up and slightly back over your shoulders.'],
+   no:['Bouncing the bar off the chest','Elbows flared to 90°','Hips lifting off the bench'],swap:'Dumbbell bench press, or push-ups with feet raised',q:'bench press form'},
+  {f:'row',n:'One-arm dumbbell row',rx:['3 × 8–12 / side','Superset with calves','Rest 60 s'],w:'Upper back thickness and posture. Balances the bench press.',
+   how:['Hand and knee on a bench, back flat like a table.','Let the dumbbell hang straight down.','Pull your elbow back toward your hip, not up to your ear.','Squeeze for a second at the top, lower slowly.'],
+   no:['Twisting the torso to swing the weight','Shrugging toward the ear'],swap:'Chest-supported row, seated cable row',q:'one arm dumbbell row form'},
+  {f:'calf',n:'Standing calf raise',rx:['3 × 12–15','2 s pause at top','Slow 3 s down'],w:'Your calves absorb about 2–3× bodyweight every running stride. Strong calves = fewer shin and Achilles problems.',
+   how:['Balls of the feet on a step or plate, heels hanging off.','Rise as high as you can, pause 2 s.','Lower slowly until heels are below the step.'],
+   no:['Bouncing','Short, quick reps'],swap:'Smith-machine or seated calf raise',q:'standing calf raise form'},
+  {f:'deadbug',n:'Dead bug',rx:['2 × 8 / side','Slow'],w:'Teaches your core to stay still while your limbs move: exactly what running needs.',
+   how:['Lie on your back, arms straight up, knees bent at 90° over hips.','Press your lower back into the floor.','Slowly extend one leg and the opposite arm until just above the floor.','Return, switch sides. Breathe out as you extend.'],
+   no:['Lower back arching off the floor','Rushing'],swap:'Plank 3 × 30–45 s',q:'dead bug exercise form'}]},
+ {d:'Thursday',k:'Gym B · Hinge day',tm:'~44 min',ex:[
+  {f:'rdl',n:'Romanian deadlift',rx:['4 × 6–8','Rest 2 min','3 s down'],w:'Hamstrings, glutes and lower back: the muscles that push you forward when you run.',
+   how:['Stand tall holding the bar at your hips, soft knees.','Push your hips straight back like shutting a door with your bum.','Bar slides down your thighs, back stays flat.','Stop when you feel a strong hamstring stretch (just below knees).','Drive hips forward to stand up. Squeeze glutes at the top.'],
+   no:['Rounding the back','Squatting it down (knees bending a lot)','Bar drifting away from the legs'],swap:'Dumbbell RDL',q:'romanian deadlift form'},
+  {f:'ohp',n:'Overhead press',rx:['3 × 6–10','Superset with pull-ups','Rest 90 s'],w:'Builds the shoulders that make your frame look wider, plus core stability.',
+   how:['Bar on front of shoulders, grip just outside shoulders.','Squeeze glutes and stomach so you don\'t lean back.','Press straight up, moving your head back slightly to clear the bar.','Finish with the bar over the middle of your foot, head through.'],
+   no:['Big lean back','Pressing the bar out in front'],swap:'Seated dumbbell shoulder press',q:'overhead press form'},
+  {f:'pullup',n:'Pull-up',rx:['3 × max (aim 5–8)','Rest 90 s'],w:'The best back and biceps builder. At your bodyweight it\'s very trainable.',
+   how:['Hang with hands slightly wider than shoulders, palms away.','Pull shoulders down first, then pull your chest toward the bar.','Chin clears the bar. Lower all the way, slowly.','If you can\'t do 5: jump to the top and lower for 4–5 s, 3 × 4.'],
+   no:['Kipping and swinging','Half reps from a bent-arm hang'],swap:'Lat pulldown 3 × 8–12, or band-assisted pull-ups',q:'pull up form beginner'},
+  {f:'bss',n:'Bulgarian split squat',rx:['3 × 8 / leg','Rest 60 s'],w:'Single-leg strength fixes left-right imbalances, which is where most running injuries start.',
+   how:['Rear foot laces-down on a bench, front foot about two steps forward.','Drop straight down until your back knee nearly touches the floor.','Front knee tracks over toes. Torso leans slightly forward.','Drive up through the front heel.'],
+   no:['Front foot too close (knee pain)','Wobbling: use lighter dumbbells first'],swap:'Reverse lunge',q:'bulgarian split squat form'},
+  {f:'knee',n:'Hanging knee raise',rx:['3 × 10–12'],w:'Lower abs and hip flexors. Also improves your grip for pull-ups.',
+   how:['Hang from the bar, shoulders active.','Curl knees up toward your chest, rolling your pelvis up.','Lower slowly, no swinging.'],
+   no:['Swinging the whole body','Only lifting the thighs without tilting the pelvis'],swap:'Lying leg raise',q:'hanging knee raise form'}]},
+ {d:'Friday',k:'Gym C · Upper + arms',tm:'~42 min',ex:[
+  {f:'incline',n:'Incline dumbbell press',rx:['3 × 8–12','Superset with cable row','Rest 75 s'],w:'Upper chest and shoulders: the area that shows most in a T-shirt.',
+   how:['Bench at 30–45°. Dumbbells at chest level, palms forward.','Press up and slightly inward until arms are straight over your shoulders.','Lower slowly until a stretch across the chest.'],
+   no:['Bench too steep (becomes a shoulder press)','Clanging the dumbbells'],swap:'Incline barbell or machine press',q:'incline dumbbell press form'},
+  {f:'crow',n:'Seated cable row',rx:['3 × 10–12','Rest 75 s'],w:'Mid-back and rear shoulders. Fixes the forward-hunched desk posture.',
+   how:['Sit tall, knees slightly bent, feet on the plate.','Pull the handle to your belly, elbows close to the body.','Squeeze shoulder blades together for 1 s.','Let the arms go forward slowly without rounding.'],
+   no:['Rocking back and forth','Shrugging'],swap:'Chest-supported dumbbell row',q:'seated cable row form'},
+  {f:'lat',n:'Dumbbell lateral raise',rx:['3 × 12–15','Rest 60 s','Light!'],w:'The side shoulders are what make you look broader. Small muscle, light weight, strict form.',
+   how:['Stand tall, dumbbells at your sides, slight bend in the elbows.','Raise out to the sides to shoulder height, leading with elbows.','Pause, lower over 2–3 s.'],
+   no:['Swinging with the body','Going above shoulder height with heavy weight'],swap:'Cable lateral raise',q:'dumbbell lateral raise form'},
+  {f:'curl',f2:'tri',n:'Curl + overhead triceps extension',rx:['3 × 10–12 each','Superset, rest 60 s'],w:'Arms. You asked for size; this is the shortest route to visible arm growth.',
+   how:['Curl: elbows pinned to your sides, curl up, lower for 2–3 s.','Triceps: one dumbbell held overhead in both hands, lower behind your head, then straighten.','Keep elbows pointing forward, not flaring out.'],
+   no:['Swinging the curl','Elbows drifting forward on the triceps'],swap:'Cable curl + rope pushdown',q:'dumbbell curl and overhead tricep extension form'},
+  {f:'slcalf',n:'Single-leg calf raise',rx:['3 × 12 / leg','Slow 3 s down'],w:'Second calf session of the week. One leg at a time, the way you actually run.',
+   how:['Stand on one foot on a step, hold a dumbbell on the same side.','Rise all the way up, pause, lower slowly below the step.','Hold a rail with the free hand for balance only.'],
+   no:['Bouncing','Bending the knee to cheat'],swap:'Bodyweight version on a stair',q:'single leg calf raise form'}]}];
+let html='', n=0;
+DAYS.forEach(D=>{html+=`<div class="dayhead"><h3>${D.d} — ${D.k}</h3><span class="pill info">${D.tm} incl. warm-up</span></div>`;
+ D.ex.forEach((e,i)=>{n++;const figs=e.f2?`<div class="figs two"><div class="fig"><svg viewBox="0 0 220 200" data-ex="${e.f}" role="img" aria-label="${e.n}: curl"></svg><span class="fl">Curl</span></div><div class="fig"><svg viewBox="0 0 220 200" data-ex="${e.f2}" role="img" aria-label="Overhead triceps extension"></svg><span class="fl">Triceps</span></div></div>`:`<div class="figs"><div class="fig"><svg viewBox="0 0 220 200" data-ex="${e.f}" role="img" aria-label="Animated figure showing the ${e.n}, start position shown faintly"></svg><span class="fl">Grey = start · Dark = movement</span></div></div>`;
+  html+=`<article class="ex">${figs}<div><div class="num">${D.k.split(' · ')[0].replace('Gym ','')}${i+1}</div><h4>${e.n}</h4><div class="rx">${e.rx.map((x,j)=>`<span class="${j?'l':''}">${x}</span>`).join('')}</div><p class="why">${e.w}</p>
+  <div class="cols"><div><h5>How to do it</h5><ol>${e.how.map(x=>'<li>'+x+'</li>').join('')}</ol></div><div><h5>Don't</h5><ul>${e.no.map(x=>'<li>'+x+'</li>').join('')}</ul><h5 style="margin-top:12px">Swap if needed</h5><p class="small" style="margin:0">${e.swap}</p></div></div>
+  <div class="links">Watch the movement: <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q)}" target="_blank" rel="noopener">form videos on YouTube ↗</a></div></div></article>`;});});
+$('#gymDays').innerHTML=html;
+const svgs=[...document.querySelectorAll('svg[data-ex]')];
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+svgs.forEach(s=>render(s,s.dataset.ex,1));
+if(!reduce){
+  const vis=new Set();
+  const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target)),{rootMargin:'100px'});
+  svgs.forEach(s=>io.observe(s));
+  const tick=t=>{const k=phase(t);vis.forEach(s=>render(s,s.dataset.ex,k));requestAnimationFrame(tick);};
+  requestAnimationFrame(tick);
+}
+
+/* active tab */
+const links=[...document.querySelectorAll('.tabs a')], secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const so=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id));const on=links.find(a=>a.classList.contains('on'));if(on){const bar=on.parentElement;bar.scrollLeft=on.offsetLeft-bar.clientWidth/2+on.offsetWidth/2;}}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>s&&so.observe(s));
+
+})();
+</script>
+</body>
+</html>
