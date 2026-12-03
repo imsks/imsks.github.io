@@ -193,6 +193,42 @@ tr.key td{font-weight:600}
 .check li::before{content:""; position:absolute; left:0; top:5px; width:15px; height:15px; border:1.5px solid var(--ink); border-radius:4px}
 .check{padding-left:0}
 
+
+/* run log */
+.logtop{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+.wk{background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:20px; margin-top:16px}
+.wk .wh{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-bottom:10px}
+.wk .wh h3{margin:0; font-size:20px}
+.wk .meters{display:flex; flex-wrap:wrap; gap:18px; font-family:var(--display); font-size:13px; font-weight:600; color:var(--stone); margin-bottom:12px}
+.wk .meters b{color:var(--ink); font-size:16px}
+.st{display:inline-block; font-family:var(--display); font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:3px 8px; border-radius:6px; white-space:nowrap}
+.st.good{background:var(--good-soft); color:var(--good)} .st.bad{background:var(--bad-soft); color:var(--bad)} .st.warn{background:#F6EDC9; color:#6B5300} .st.todo{background:var(--paper-2); color:var(--ink-3)}
+.entry{background:var(--card); border:1.5px solid var(--line); border-radius:18px; padding:22px; margin-top:18px}
+.entry .eh{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 14px; margin-bottom:4px}
+.entry .eh h3{margin:0; font-size:24px}
+.entry .when{font-family:var(--display); font-size:13px; font-weight:700; color:var(--stone); letter-spacing:.04em; text-transform:uppercase}
+.entry .sl{margin-left:auto; font-family:var(--display); font-size:13px; font-weight:600}
+.entry .kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0}
+.entry .kpis div{background:var(--paper-2); border-radius:10px; padding:10px 12px}
+.entry .kpis b{display:block; font-family:var(--display); font-size:22px; font-weight:800; letter-spacing:-.03em}
+.entry .kpis span{font-family:var(--display); font-size:12px; font-weight:600; color:var(--stone)}
+.entry .planl{font-size:14.5px; color:var(--ink-3); margin-bottom:10px}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px}
+.chips span{font-family:var(--display); font-size:12.5px; font-weight:700; background:var(--ink); color:var(--signal); padding:4px 10px; border-radius:8px}
+.entry .two{display:grid; grid-template-columns:1.1fr 1fr; gap:18px; align-items:start}
+.entry .cv{position:relative; height:220px}
+.entry .gbf{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px}
+.entry .gbf > div{border-radius:12px; padding:14px 14px 4px; font-size:14.5px}
+.entry .gbf h5{font-family:var(--display); font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin:0 0 8px}
+.entry .gbf ul{padding-left:18px}
+.entry .gbf .g{background:var(--good-soft)} .entry .gbf .g h5{color:var(--good)}
+.entry .gbf .b{background:var(--bad-soft)} .entry .gbf .b h5{color:var(--bad)}
+.entry .gbf .f{background:var(--signal-soft)} .entry .gbf .f h5{color:var(--signal-ink)}
+.entry.gymentry .gbf{margin-top:8px}
+.vs td{font-size:14px} .vs td.n{font-family:var(--display); font-weight:700}
+@media (max-width:980px){ .logtop{grid-template-columns:repeat(2,minmax(0,1fr))} .entry .two{grid-template-columns:1fr} .entry .gbf{grid-template-columns:1fr} }
+@media (max-width:560px){ .entry .kpis{grid-template-columns:repeat(2,minmax(0,1fr))} .entry{padding:16px} .entry .sl{margin-left:0} }
+
 footer{padding:40px 0 70px; font-size:14.5px; color:var(--stone)}
 footer h4{color:var(--ink); margin-bottom:8px}
 
@@ -228,11 +264,11 @@ footer h4{color:var(--ink); margin-bottom:8px}
 
 <div class="top"><div class="wrap">
   <a href="./">← imsks.github.io</a>
-  <span class="sp">Strava data pulled 28 Nov 2026 · Plan starts Mon 30 Nov 2026</span>
+  <span class="sp">Plan started Mon 30 Nov 2026 · Run log updated 3 Dec 2026</span>
 </div></div>
 
 <nav class="tabs" aria-label="Sections"><div class="wrap">
-  <a href="#verdict">Verdict</a><a href="#status">Your data</a><a href="#goodbad">Good &amp; bad</a><a href="#goals">Goals</a><a href="#forecast">Forecast</a><a href="#week">The week</a><a href="#run">Running</a><a href="#gym">Gym</a><a href="#food">Food</a><a href="#recipes">Recipes</a><a href="#recovery">Recovery</a><a href="#track">Tracking</a>
+  <a href="#verdict">Verdict</a><a href="#status">Your data</a><a href="#log">Run log</a><a href="#goodbad">Good &amp; bad</a><a href="#goals">Goals</a><a href="#forecast">Forecast</a><a href="#week">The week</a><a href="#run">Running</a><a href="#gym">Gym</a><a href="#food">Food</a><a href="#recipes">Recipes</a><a href="#recovery">Recovery</a><a href="#track">Tracking</a>
 </div></nav>
 
 <header class="hero">
@@ -243,7 +279,7 @@ footer h4{color:var(--ink); margin-bottom:8px}
     <div class="goalbar">
       <div><div class="lab">Body weight</div><div class="now">56 <span>→</span> 60 kg</div><div class="when">Expected: ~Sat 20 Mar 2027</div></div>
       <div><div class="lab">5K</div><div class="now">31:30 <span>→</span> &lt;30:00</div><div class="when">Time trial: Sat 27 Feb 2027</div></div>
-      <div><div class="lab">10K</div><div class="now">1:17:15 <span>→</span> &lt;60:00</div><div class="when">Time trial: Sat 17 Apr 2027</div></div>
+      <div><div class="lab">10K</div><div class="now">1:11:26 <span>→</span> &lt;60:00</div><div class="when">Time trial: Sat 17 Apr 2027</div></div>
       <div><div class="lab">Consistency</div><div class="now">1.2 <span>→</span> 3 runs/wk</div><div class="when">60 of 60 sessions, every week</div></div>
     </div>
   </div>
@@ -252,7 +288,7 @@ footer h4{color:var(--ink); margin-bottom:8px}
 <!-- ============ VERDICT ============ -->
 <section id="verdict">
   <div class="wrap">
-    <div class="sec-h"><p class="eyebrow">01 · The verdict</p><h2>Your problem is not speed. It is showing up.</h2></div>
+    <div class="sec-h"><p class="eyebrow">01 · The verdict · baseline review, 28 Nov 2026</p><h2>Your problem is not speed. It is showing up.</h2><p>Written before the plan started. For how it's going since, see the <a href="#log">Run log</a>.</p></div>
     <div class="grid g2">
       <div class="verdict">
         <p>You told me you run three days a week. <b>Strava says 1.2.</b> Since 24 Sep 2026 you have logged 11 runs in 9.3 weeks, about 5.2 km a week. Before that, your history has three gaps of 95, 240 and 101 days. Either runs are going unrecorded, or they are not happening. Either way, the plan below cannot work on what is in Strava today.</p>
@@ -281,24 +317,24 @@ footer h4{color:var(--ink); margin-bottom:8px}
 <!-- ============ STATUS ============ -->
 <section id="status">
   <div class="wrap">
-    <div class="sec-h"><p class="eyebrow">02 · Where you are</p><h2>Everything Strava knows about you</h2><p>18 runs from 7 Jul 2025 to 18 Nov 2026. No heart-rate data, no gym sessions logged. Numbers here come straight from Strava unless marked as my calculation.</p></div>
+    <div class="sec-h"><p class="eyebrow">02 · Where you are</p><h2>Everything Strava knows about you</h2><p>21 runs from 7 Jul 2025 to 3 Dec 2026, plus your first logged gym session. No heart-rate data yet. Numbers here come straight from Strava unless marked as my calculation.</p></div>
 
     <div class="grid g4">
-      <div class="card stat"><div class="l">Total logged</div><div class="v">83.8 km</div><div class="d muted">18 runs · 9 h 58 min</div></div>
+      <div class="card stat"><div class="l">Total logged</div><div class="v">107.0 km</div><div class="d muted">21 runs · 12 h 43 min</div></div>
       <div class="card stat"><div class="l">5K best (Strava PR)</div><div class="v">31:30</div><div class="d down">Set Oct 2025 · not beaten since</div></div>
-      <div class="card stat"><div class="l">10K best</div><div class="v">1:17:15</div><div class="d up">First 10K · 18 Nov 2026</div></div>
-      <div class="card stat"><div class="l">Strava 5K estimate</div><div class="v">32:27</div><div class="d muted">Strava's prediction, not a run</div></div>
-      <div class="card stat"><div class="l">Fastest 1K</div><div class="v">5:34</div><div class="d muted">Oct 2025 · this month: 5:48</div></div>
-      <div class="card stat"><div class="l">Runs per week, since 24 Sep</div><div class="v">1.2</div><div class="d down">Target 3.0</div></div>
-      <div class="card stat"><div class="l">Km per week, since 24 Sep</div><div class="v">5.2</div><div class="d down">Target 14 → 27</div></div>
-      <div class="card stat"><div class="l">Weekly streak</div><div class="v">3 wks</div><div class="d down">No run yet this week (Pending)</div></div>
+      <div class="card stat"><div class="l">10K best</div><div class="v">1:11:26</div><div class="d up">Inside a 15K · 29 Nov 2026</div></div>
+      <div class="card stat"><div class="l">Strava 5K estimate</div><div class="v">30:15</div><div class="d up">Prediction, not a run · was 32:27</div></div>
+      <div class="card stat"><div class="l">Fastest 1K</div><div class="v">4:59</div><div class="d up">28 Nov 2026 · was 5:34</div></div>
+      <div class="card stat"><div class="l">Runs per week, since 24 Sep</div><div class="v">1.4</div><div class="d down">Target 3.0 · was 1.2</div></div>
+      <div class="card stat"><div class="l">Km per week, since 24 Sep</div><div class="v">7.1</div><div class="d down">Target 14 → 27 · was 5.2</div></div>
+      <div class="card stat"><div class="l">Longest run</div><div class="v">15.06 km</div><div class="d up">29 Nov 2026 · was 10.19</div></div>
     </div>
 
     <div class="chart mt">
       <div class="ct">Every day since July 2025 — did you run?</div>
       <div class="cs">Each square is one day; columns are weeks (Mon at top). Darker = longer run.</div>
       <div class="heat-months" id="heatMonths"></div>
-      <div class="heat" id="heat" role="img" aria-label="Calendar heatmap of runs from July 2025 to November 2026: 18 runs, clustered in July 2025, October 2025, June 2026 and October to November 2026, with long gaps between."></div>
+      <div class="heat" id="heat" role="img" aria-label="Calendar heatmap of runs from July 2025 to December 2026: 21 runs, clustered in July 2025, October 2025, June 2026 and October to December 2026, with long gaps between."></div>
       <div class="legend-row mt" style="margin-top:8px">
         <span><span class="sw" style="background:#EFEBE4"></span>No run</span>
         <span><span class="sw" style="background:#C9D8F3"></span>&lt; 3 km</span>
@@ -320,7 +356,7 @@ footer h4{color:var(--ink); margin-bottom:8px}
         <div class="ct">Kilometres per week, last 10 weeks</div>
         <div class="cs">Weeks starting Monday. Plan starts at 14 km in week 1.</div>
         <div class="cv"><canvas id="cWeekly"></canvas></div>
-        <div class="cf">Your best week was 10.2 km. Two of the last 10 weeks had zero runs, and this week has none yet.</div>
+        <div class="cf">Week of 23 Nov: 18.1 km, your biggest ever, all in two days. This week (from 30 Nov) is still in progress.</div>
       </div>
     </div>
 
@@ -347,10 +383,31 @@ footer h4{color:var(--ink); margin-bottom:8px}
   </div>
 </section>
 
+<!-- ============ RUN LOG ============ -->
+<section id="log">
+  <div class="wrap">
+    <div class="sec-h"><p class="eyebrow">03 · Run log</p><h2>Every session, reviewed</h2><p id="logSub">Newest first. Distances, times and records come from Strava; splits, comparisons and comments are mine.</p></div>
+    <div class="logtop" id="logTop"></div>
+    <div class="callout mt">
+      <h4>What changed since the plan was written</h4>
+      <p class="small" style="margin:0 0 8px">Your 15 km on 29 Nov moved you ahead of my forecast: Strava now predicts a <b>30:15</b> 5K (it said 32:27 five days earlier). That changes three things, from this week:</p>
+      <ul class="small" style="margin:0"><li><b>Easy pace is now 7:25–8:00/km</b> (was 7:40–8:20). Still slow. That's the point.</li><li><b>Saturday long runs start at 60 min</b>, then +5 min a week, with week 4 at 55 min. Not another 15 km until mid-January.</li><li><b>No other changes yet.</b> One great run isn't a trend. I'll re-forecast after the 23 Jan 5K benchmark.</li></ul>
+    </div>
+    <div id="logWeeks"></div>
+    <div class="chart mt">
+      <div class="ct">The fast-start habit, run by run</div>
+      <div class="cs">How many seconds per km faster your first kilometre was than your average for the whole run. Lower is better; under 15 s is the target.</div>
+      <div class="cv" style="height:240px"><canvas id="cFirstKm"></canvas></div>
+      <div class="cf">Today's run is the first time it dropped below 30 seconds. Keep it there.</div>
+    </div>
+    <div id="logEntries"></div>
+  </div>
+</section>
+
 <!-- ============ GOOD BAD ============ -->
 <section id="goodbad">
   <div class="wrap">
-    <div class="sec-h"><p class="eyebrow">03 · Honest review</p><h2>What's working, what isn't, and the fix for each</h2></div>
+    <div class="sec-h"><p class="eyebrow">04 · Honest review</p><h2>What's working, what isn't, and the fix for each</h2></div>
     <div class="grid g2 gb">
       <div class="card">
         <h3><span class="pill good">✓ Going well</span></h3>
@@ -381,13 +438,13 @@ footer h4{color:var(--ink); margin-bottom:8px}
 <!-- ============ GOALS ============ -->
 <section id="goals">
   <div class="wrap">
-    <div class="sec-h"><p class="eyebrow">04 · Goals</p><h2>Your goals, a reality check, and the ones I'm adding</h2></div>
+    <div class="sec-h"><p class="eyebrow">05 · Goals</p><h2>Your goals, a reality check, and the ones I'm adding</h2></div>
     <div class="tw"><table>
       <thead><tr><th>Goal</th><th>Where you are</th><th>Target date</th><th>Verdict</th></tr></thead>
       <tbody>
         <tr><td><b>Reach 60 kg</b></td><td>56 kg</td><td>~20 Mar 2027 (16 weeks at +0.25 kg/wk)</td><td><span class="pill good">Realistic</span> if you hit calories 6 days of 7.</td></tr>
         <tr><td><b>5K under 30 min</b></td><td>PR 31:30 (2025) · Strava estimate 32:27</td><td>Sat 27 Feb 2027</td><td><span class="pill good">Realistic</span> On the expected line you hit ~29:37. On the bad line, ~30:41.</td></tr>
-        <tr><td><b>10K under 60 min</b></td><td>1:17:15 with walking</td><td>Sat 17 Apr 2027 · backup Oct–Nov 2027</td><td><span class="pill info">Stretch</span> Expected line gives ~59:41: tight. Needs your long run to reach 13 km.</td></tr>
+        <tr><td><b>10K under 60 min</b></td><td>1:11:26 inside a 15K (29 Nov) · was 1:17:15</td><td>Sat 17 Apr 2027 · backup Oct–Nov 2027</td><td><span class="pill info">Stretch</span> Expected line gives ~59:41: tight. Needs your long run to reach 13 km.</td></tr>
         <tr><td><b>Long runs at 4:00–5:00/km</b></td><td>7:40–7:45/km</td><td>5:30 by Dec 2027 · 5:00 in 2028</td><td><span class="pill bad">Not in 2027</span> Staged below.</td></tr>
       </tbody>
     </table></div>
@@ -433,7 +490,7 @@ footer h4{color:var(--ink); margin-bottom:8px}
 <!-- ============ FORECAST ============ -->
 <section id="forecast">
   <div class="wrap">
-    <div class="sec-h"><p class="eyebrow">05 · Forecast</p><h2>Where the next 20 weeks take you</h2><p>Three lines per goal. <b>Expected</b> assumes you complete ~90% of sessions. <b>Conservative</b> is what happens if you miss about one in three. <b>Stretch</b> is everything going right. These are my projections, not Strava's.</p></div>
+    <div class="sec-h"><p class="eyebrow">06 · Forecast</p><h2>Where the next 20 weeks take you</h2><p>Three lines per goal. <b>Expected</b> assumes you complete ~90% of sessions. <b>Conservative</b> is what happens if you miss about one in three. <b>Stretch</b> is everything going right. These are my projections, not Strava's.</p></div>
     <div class="grid g2">
       <div class="chart">
         <div class="ct">5K time forecast</div>
@@ -486,7 +543,7 @@ footer h4{color:var(--ink); margin-bottom:8px}
 <!-- ============ WEEK ============ -->
 <section id="week">
   <div class="wrap">
-    <div class="sec-h"><p class="eyebrow">06 · The week</p><h2>Same seven days, every week</h2><p>Three runs, three gym sessions, one full rest day. Hard days and heavy-leg days are spread so no session ruins the next one.</p></div>
+    <div class="sec-h"><p class="eyebrow">07 · The week</p><h2>Same seven days, every week</h2><p>Three runs, three gym sessions, one full rest day. Hard days and heavy-leg days are spread so no session ruins the next one.</p></div>
     <div class="week">
       <div class="day run"><div class="dn">Mon</div><div class="dt">Run · Quality</div><div class="dd">Intervals or tempo. The one hard run of the week.</div><div class="dk">60 min · ~2,750 kcal</div></div>
       <div class="day gym"><div class="dn">Tue</div><div class="dt">Gym A · Squat</div><div class="dd">Squat, bench, row, calves, core.</div><div class="dk">45 min · ~2,650 kcal</div></div>
@@ -513,7 +570,7 @@ footer h4{color:var(--ink); margin-bottom:8px}
 <!-- ============ RUN ============ -->
 <section id="run">
   <div class="wrap">
-    <div class="sec-h"><p class="eyebrow">07 · Running</p><h2>The 20-week running plan</h2><p>Four phases: <b>Base</b> (get consistent), <b>Build</b> (add one hard session), <b>Sharpen</b> (5K-specific), <b>10K</b> (stretch the engine). Every 4th week is lighter.</p></div>
+    <div class="sec-h"><p class="eyebrow">08 · Running</p><h2>The 20-week running plan</h2><p>Four phases: <b>Base</b> (get consistent), <b>Build</b> (add one hard session), <b>Sharpen</b> (5K-specific), <b>10K</b> (stretch the engine). Every 4th week is lighter.</p></div>
 
     <h3>Your paces, in plain words</h3>
     <p class="muted small">Based on Strava's 32:27 5K estimate and your pace zones. Paces get faster as you do; the "by Feb" column is where they should be after the 5K time trial.</p>
@@ -579,7 +636,7 @@ footer h4{color:var(--ink); margin-bottom:8px}
 <!-- ============ GYM ============ -->
 <section id="gym">
   <div class="wrap">
-    <div class="sec-h"><p class="eyebrow">08 · Gym</p><h2>Three 45-minute full-body sessions</h2><p>15 movements, chosen so each one does several jobs: big lifts for size, single-leg and calf work to protect your running, core work that carries over to posture late in a run. Each figure below shows the movement start to finish.</p></div>
+    <div class="sec-h"><p class="eyebrow">09 · Gym</p><h2>Three 45-minute full-body sessions</h2><p>15 movements, chosen so each one does several jobs: big lifts for size, single-leg and calf work to protect your running, core work that carries over to posture late in a run. Each figure below shows the movement start to finish.</p></div>
 
     <div class="grid g3">
       <div class="card"><h4>Why full-body, not a "bro split"</h4><p class="small">Muscle grows when each muscle is trained about twice a week. With 3 gym days, full-body gets every muscle 2–3 hits. A chest day / back day / leg day split would train each only once.</p></div>
@@ -610,7 +667,7 @@ footer h4{color:var(--ink); margin-bottom:8px}
 <!-- ============ FOOD ============ -->
 <section id="food">
   <div class="wrap">
-    <div class="sec-h"><p class="eyebrow">09 · Food</p><h2>~2,650 kcal and ~120 g protein, every day</h2><p>Built on your November template: same air fryer, same Blinkit + kirana shopping, same Sunday prep. What changed is the training load, so calories now follow the day type.</p></div>
+    <div class="sec-h"><p class="eyebrow">10 · Food</p><h2>~2,650 kcal and ~120 g protein, every day</h2><p>Built on your November template: same air fryer, same Blinkit + kirana shopping, same Sunday prep. What changed is the training load, so calories now follow the day type.</p></div>
 
     <div class="grid g4">
       <div class="card stat"><div class="l">Maintenance (estimate)</div><div class="v">~2,300</div><div class="d muted">kcal · BMR ~1,425 × activity</div></div>
@@ -670,7 +727,7 @@ footer h4{color:var(--ink); margin-bottom:8px}
 <!-- ============ RECIPES ============ -->
 <section id="recipes">
   <div class="wrap">
-    <div class="sec-h"><p class="eyebrow">10 · Recipes</p><h2>Nine recipes that cover the whole plan</h2><p>Per-serving numbers are calculated from the ingredients listed. Your air fryer: preheat 4 minutes, single layer, every time.</p></div>
+    <div class="sec-h"><p class="eyebrow">11 · Recipes</p><h2>Nine recipes that cover the whole plan</h2><p>Per-serving numbers are calculated from the ingredients listed. Your air fryer: preheat 4 minutes, single layer, every time.</p></div>
     <div class="grid g3" id="recipeGrid"></div>
   </div>
 </section>
@@ -678,7 +735,7 @@ footer h4{color:var(--ink); margin-bottom:8px}
 <!-- ============ RECOVERY ============ -->
 <section id="recovery">
   <div class="wrap">
-    <div class="sec-h"><p class="eyebrow">11 · Recovery</p><h2>You grow on the days you don't train</h2><p>Training is the signal. Sleep and food are where the change actually happens.</p></div>
+    <div class="sec-h"><p class="eyebrow">12 · Recovery</p><h2>You grow on the days you don't train</h2><p>Training is the signal. Sleep and food are where the change actually happens.</p></div>
     <div class="grid g3">
       <div class="card"><h4>Sleep</h4><ul class="small"><li>Your plan has 22:30 → 05:30 = 7 h. For this block, make it <b>22:00 → 05:30</b> (7.5 h)</li><li>Before Monday's quality run and Saturday's long run, 22:00 is non-negotiable</li><li>Phone charging outside the bedroom from 21:30</li><li>A 20-minute nap after 13:30 lunch counts</li></ul></div>
       <div class="card"><h4>Sunday rest day</h4><ul class="small"><li>30–40 min walk, ideally outdoors in morning light</li><li>15 min mobility (below)</li><li>Eat the full template. Rest days are growth days, not diet days</li><li>Weigh-in, meal prep, look at the week</li></ul></div>
@@ -705,7 +762,7 @@ footer h4{color:var(--ink); margin-bottom:8px}
 <!-- ============ TRACK ============ -->
 <section id="track">
   <div class="wrap">
-    <div class="sec-h"><p class="eyebrow">12 · Tracking</p><h2>Six numbers, once a week</h2><p>Every Sunday after the weigh-in. Takes 5 minutes. If a number is off two weeks in a row, the rule beside it tells you what to change.</p></div>
+    <div class="sec-h"><p class="eyebrow">13 · Tracking</p><h2>Six numbers, once a week</h2><p>Every Sunday after the weigh-in. Takes 5 minutes. If a number is off two weeks in a row, the rule beside it tells you what to change.</p></div>
     <div class="tw"><table>
       <thead><tr><th>Number</th><th>Target</th><th>Where it comes from</th><th>If it's off two weeks running</th></tr></thead>
       <tbody>
@@ -740,12 +797,13 @@ footer h4{color:var(--ink); margin-bottom:8px}
 <footer>
   <div class="wrap">
     <h4>Sources &amp; method</h4>
-    <p>Running data: your Strava account (18 runs, profile, best efforts, pace and HR zones, activity streams), pulled 28 Nov 2026. Splits, weekly totals, gaps, forecasts and all nutrition totals are my calculations. Food values are approximate standard figures for Indian foods; packaged products vary. This is a training plan, not medical advice. If anything in the pain rules goes red, see a professional.</p>
+    <p>Running data: your Strava account (runs, one weight-training session, profile, best efforts, pace and HR zones, activity streams), first pulled 28 Nov 2026, run log updated 3 Dec 2026. Splits, weekly totals, gaps, forecasts and all nutrition totals are my calculations. Food values are approximate standard figures for Indian foods; packaged products vary. This is a training plan, not medical advice. If anything in the pain rules goes red, see a professional.</p>
     <p>Re-check: 27 Dec 2026, after week 4.</p>
   </div>
 </footer>
 
 <script src="assets/js/vendor/chart.umd.min.js"></script>
+<script src="assets/js/fitness-log.js"></script>
 <script>
 (function(){
 "use strict";
@@ -761,7 +819,8 @@ const RUNS=[
 ["2026-06-15","Evening Run",4.48,1838,"18:48"],["2026-09-24","Evening Run",2.09,855,"18:39"],["2026-09-30","Morning Run",3.71,1669,"06:52"],
 ["2026-10-02","Almost 10k Run",5.99,2689,"06:35"],["2026-10-05","Mid-office Short Run",2.13,897,"18:23"],["2026-10-06","Evening Run",2.34,955,"18:31"],
 ["2026-10-09","Morning Run",4.09,1718,"07:12"],["2026-10-16","Morning Run",6.05,2783,"06:54"],["2026-11-03","Evening Run",2.43,1002,"18:07"],
-["2026-11-10","Evening Run",2.51,1016,"18:17"],["2026-11-14","Morning Run",6.39,2971,"07:27"],["2026-11-18","Morning Run",10.19,4730,"07:09"]];
+["2026-11-10","Evening Run",2.51,1016,"18:17"],["2026-11-14","Morning Run",6.39,2971,"07:27"],["2026-11-18","Morning Run",10.19,4730,"07:09"],
+["2026-11-28","Evening Run",3.02,1186,"18:38"],["2026-11-29","Afternoon Run",15.06,6758,"17:24"],["2026-12-03","Morning Run",5.06,2037,"08:07"]];
 const SPLITS10=[363,415,440,525,534,507,490,482,451,429];
 const SPLITS5=[336,374,391,393,399];
 
@@ -779,7 +838,7 @@ RUNS.slice().reverse().forEach(r=>{const d=new Date(r[0]+'T00:00');tb.insertAdja
 
 /* heatmap */
 (function(){
-  const start=new Date('2025-07-07T00:00'), end=new Date('2026-11-29T00:00'), today=new Date('2026-11-28T00:00');
+  const start=new Date('2025-07-07T00:00'), end=new Date('2026-12-07T00:00'), today=new Date('2026-12-03T00:00');
   const map={}; RUNS.forEach(r=>map[r[0]]=r);
   const h=$('#heat'); let months=''; let lastM=-1; let col=0;
   for(let d=new Date(start); d<end; d.setDate(d.getDate()+1)){
@@ -803,9 +862,9 @@ new Chart($('#cPace'),{type:'line',data:{labels:RUNS.map(r=>new Date(r[0]+'T00:0
   plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.datasetIndex?null:` ${fmt(c.parsed.y)} /km · ${RUNS[c.dataIndex][2].toFixed(2)} km`}}}}});
 
 /* weekly km */
-const WK=[["21 Sep",2.09,1],["28 Sep",9.70,2],["5 Oct",8.56,3],["12 Oct",6.05,1],["19 Oct",0,0],["26 Oct",0,0],["2 Nov",2.43,1],["9 Nov",8.90,2],["16 Nov",10.19,1],["23 Nov",0,0]];
+const WK=[["28 Sep",9.70,2],["5 Oct",8.56,3],["12 Oct",6.05,1],["19 Oct",0,0],["26 Oct",0,0],["2 Nov",2.43,1],["9 Nov",8.90,2],["16 Nov",10.19,1],["23 Nov",18.08,2],["30 Nov",5.06,1]];
 new Chart($('#cWeekly'),{type:'bar',data:{labels:WK.map(w=>w[0]),datasets:[{label:'km',data:WK.map(w=>w[1]),backgroundColor:C1,borderRadius:{topLeft:4,topRight:4},borderSkipped:'bottom',maxBarThickness:24}]},
-  options:{scales:{y:{min:0,max:16,ticks:{stepSize:4,callback:v=>v+' km'},grid,border},x:{grid:{display:false},border:{color:'#ccc'}}},plugins:{legend:{display:false},tooltip:{callbacks:{title:c=>'Week of '+c[0].label,label:c=>` ${c.parsed.y.toFixed(2)} km · ${WK[c.dataIndex][2]} run${WK[c.dataIndex][2]===1?'':'s'}`}}}}});
+  options:{scales:{y:{min:0,max:20,ticks:{stepSize:5,callback:v=>v+' km'},grid,border},x:{grid:{display:false},border:{color:'#ccc'}}},plugins:{legend:{display:false},tooltip:{callbacks:{title:c=>'Week of '+c[0].label,label:c=>` ${c.parsed.y.toFixed(2)} km · ${WK[c.dataIndex][2]} run${WK[c.dataIndex][2]===1?'':'s'}`}}}}});
 
 /* split charts */
 function splitChart(el,data,even,goal){
@@ -1140,6 +1199,60 @@ if(!reduce){
   const tick=t=>{const k=phase(t);vis.forEach(s=>render(s,s.dataset.ex,k));requestAnimationFrame(tick);};
   requestAnimationFrame(tick);
 }
+
+/* ------------------------------------------------ run log */
+(function(){
+  const LG=window.RUNLOG; if(!LG) return;
+  const dlong=iso=>new Date(iso+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  $('#logSub').innerHTML='Updated '+new Date(LG.updated+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'. Newest first. Distances, times and records come from Strava; splits, comparisons and comments are mine.';
+  const runsAll=RUNS.map(r=>({d:r[0],km:r[2],s:r[3]}));
+  const longest=runsAll.reduce((a,b)=>b.km>a.km?b:a);
+  $('#logTop').innerHTML=[
+    ['Strava 5K estimate',fmt(LG.strava5k.now),'up',`was ${fmt(LG.strava5k.was)} on 28 Nov`],
+    ['10K best','1:11:26','up','29 Nov · was 1:17:15'],
+    ['Longest run',longest.km.toFixed(2)+' km','up',new Date(longest.d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' · was 10.19 km'],
+    ['Easy pace from now',LG.easyPace,'muted','min/km · was 7:40–8:20']
+  ].map(t=>`<div class="card stat"><div class="l">${t[0]}</div><div class="v">${t[1]}</div><div class="d ${t[2]}">${t[3]}</div></div>`).join('');
+  // weeks
+  $('#logWeeks').innerHTML=LG.weeks.map(w=>{
+    const m=[];
+    m.push(`<span><b>${w.km.toFixed(1)}</b>${w.kmPlan?' / '+w.kmPlan:''} km</span>`);
+    m.push(`<span><b>${w.runs}</b>${w.runsPlan?' / '+w.runsPlan:''} runs</span>`);
+    m.push(`<span><b>${w.gym}</b>${w.gymPlan?' / '+w.gymPlan:''} gym</span>`);
+    const rows=w.rows.length?`<div class="tw"><table><thead><tr><th>Day</th><th>Plan</th><th>Done</th><th>Comment</th></tr></thead><tbody>${w.rows.map(r=>`<tr><td><b>${r[0]}</b></td><td class="small">${r[1]}</td><td><span class="st ${r[3]}">${r[2]}</span></td><td class="small">${r[4]}</td></tr>`).join('')}</tbody></table></div>`:'';
+    return `<div class="wk"><div class="wh"><h3>${w.label}</h3><span class="pill ${w.status==='Done'?'info':'good'}">${w.status}</span></div><div class="meters">${m.join('')}</div>${rows}<p class="small" style="margin:12px 0 0"><b>Verdict:</b> ${w.verdict}</p></div>`;}).join('');
+  // first-km chart (runs with splits, oldest first)
+  const fk=[["2025-10-16",336,386],["2026-11-18",363,464]];
+  LG.entries.filter(e=>e.type==='run').slice().reverse().forEach(e=>fk.push([e.date,e.splits[0],e.pace]));
+  new Chart($('#cFirstKm'),{type:'bar',data:{labels:fk.map(x=>new Date(x[0]+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'})),datasets:[
+    {label:'First km faster than average',data:fk.map(x=>x[2]-x[1]),backgroundColor:fk.map(x=>x[2]-x[1]<=30?C1:C2),borderRadius:{topLeft:4,topRight:4},borderSkipped:'bottom',maxBarThickness:28},
+    {type:'line',label:'Target ≤ 15 s',data:fk.map(()=>15),borderColor:INK,borderWidth:1.5,pointRadius:0,pointHoverRadius:0}]},
+    options:{interaction:{mode:'index',intersect:false},scales:{y:{min:0,max:120,ticks:{stepSize:30,callback:v=>v+' s'},grid,border},x:{grid:{display:false},border:{color:'#ccc'}}},
+    plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.datasetIndex?null:` First km ${fmt(fk[c.dataIndex][1])} vs average ${fmt(fk[c.dataIndex][2])} → ${c.parsed.y} s faster`}}}}});
+  // entries
+  const html=LG.entries.map((e,i)=>{
+    const sl=`<a class="sl" href="https://www.strava.com/activities/${e.id}" target="_blank" rel="noopener">Open in Strava ↗</a>`;
+    const head=`<div class="eh"><span class="when">${dlong(e.date)} · ${e.time}</span><span class="st ${e.tag[1]}">${e.tag[0]}</span>${sl}</div><h3>${e.type==='gym'?'Gym · ':''}${e.name}</h3>`;
+    const gbf=`<div class="gbf"><div class="g"><h5>✓ Went well</h5><ul>${e.good.map(x=>'<li>'+x+'</li>').join('')}</ul></div><div class="b"><h5>✗ Didn't</h5><ul>${e.bad.map(x=>'<li>'+x+'</li>').join('')}</ul></div><div class="f"><h5>→ Next time</h5><ul>${e.fix.map(x=>'<li>'+x+'</li>').join('')}</ul></div></div>`;
+    if(e.type==='gym') return `<article class="entry gymentry">${head}<div class="kpis"><div><b>${Math.round(e.sec/60)} min</b><span>duration</span></div><div><b>—</b><span>sets logged</span></div></div><p class="planl"><b>Plan:</b> ${e.plan}</p>${gbf}</article>`;
+    const recs=e.records&&e.records.length?`<div class="chips">${e.records.map(r=>'<span>★ '+r+'</span>').join('')}</div>`:'';
+    const vs=`<div class="tw vs"><table><thead><tr><th>Compared with before</th><th class="n">Result</th></tr></thead><tbody>${e.vs.map(v=>`<tr><td>${v[0]}<br><span class="muted" style="font-size:13px">${v[3]}</span></td><td class="n"><span class="st ${v[2]}">${v[1]}</span></td></tr>`).join('')}</tbody></table></div>`;
+    return `<article class="entry">${head}<div class="kpis"><div><b>${e.km.toFixed(2)} km</b><span>distance</span></div><div><b>${fmtH(e.sec)}</b><span>moving time</span></div><div><b>${fmt(e.pace)}</b><span>avg /km</span></div><div><b style="font-size:16px;line-height:1.35">${e.weather}</b><span>weather</span></div></div>
+      <p class="planl"><b>Plan:</b> ${e.plan}</p>${recs}
+      <div class="two"><div class="chart" style="padding:14px"><div class="ct" style="font-size:14px">Splits, km by km <span class="muted" style="font-weight:600">· shorter bar = faster</span></div><div class="cv"><canvas id="sp_${e.id}"></canvas></div></div>${vs}</div>${gbf}</article>`;}).join('');
+  $('#logEntries').innerHTML=html;
+  LG.entries.filter(e=>e.type==='run').forEach(e=>{
+    const lab=e.splits.map((_,i)=>'Km '+(i+1)), dat=e.splits.slice();
+    if(e.tail){lab.push(Math.round(e.tail[1])+' m'); dat.push(Math.round(e.tail[0]/e.tail[1]*1000));}
+    const easyHi=480, easyLo=445;
+    new Chart($('#sp_'+e.id),{type:'bar',data:{labels:lab,datasets:[
+      {label:'Split (per km)',data:dat,backgroundColor:dat.map((v,i)=>i===0&&e.pace-v>30?C2:C1),borderRadius:{topLeft:4,topRight:4},borderSkipped:'bottom',maxBarThickness:22},
+      {type:'line',label:'Run average '+fmt(e.pace),data:dat.map(()=>e.pace),borderColor:STONE,borderWidth:1.5,pointRadius:0,pointHoverRadius:0},
+      {type:'line',label:'Goal 6:00',data:dat.map(()=>360),borderColor:INK,borderWidth:1.5,pointRadius:0,pointHoverRadius:0}]},
+      options:{interaction:{mode:'index',intersect:false},scales:{y:{min:240,max:540,ticks:{stepSize:60,callback:v=>fmt(v)},grid,border},x:{grid:{display:false},border:{color:'#ccc'},ticks:{maxRotation:0,autoSkip:true}}},
+      plugins:{legend:{position:'bottom',labels:{font:{size:11}}},tooltip:{callbacks:{label:c=>` ${c.dataset.label.split(' ')[0]==='Split'?'Split':c.dataset.label}: ${fmt(c.parsed.y)}`}}}}});
+  });
+})();
 
 /* active tab */
 const links=[...document.querySelectorAll('.tabs a')], secs=links.map(a=>document.querySelector(a.getAttribute('href')));
